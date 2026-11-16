@@ -1,10 +1,11 @@
 // src\hooks\useRegisterForm.ts
-import { useState } from 'react';
-import { z, ZodError } from 'zod';
+"use client";
+import { useState } from "react";
+import { z, ZodError } from "zod";
 
 export const useRegisterForm = <T extends Record<string, unknown>>(
   initialValues: T,
-  schema: z.ZodSchema<T>
+  schema: z.ZodSchema<T>,
 ) => {
   const [formData, setFormData] = useState<T>(initialValues);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -13,13 +14,13 @@ export const useRegisterForm = <T extends Record<string, unknown>>(
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     // сброс ошибки при изменении поля
-    setErrors(prev => ({ ...prev, [name]: '' }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   // функция для установки значения поля
   const setFieldValue = (name: keyof T, value: string) => {
-    setFormData(prev => ({ ...prev, [name]: value }));
-    setErrors(prev => ({ ...prev, [name as string]: '' }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name as string]: "" }));
   };
 
   // функция для сброса формы к начальным значениям

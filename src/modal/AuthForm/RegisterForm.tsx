@@ -1,5 +1,6 @@
 // src\modal\AuthForm\RegisterForm.tsx
-import React, { useState, type FC, useEffect } from "react";
+"use client";
+import React, { useState, useEffect } from "react";
 import { IMaskInput } from "react-imask";
 import { useRegisterForm } from "@/hooks/useRegisterForm";
 import { useLocalStorageAccount } from "@/hooks/useLocalStorageAccount";
@@ -12,6 +13,7 @@ import { toggleAuthForm } from "@/store/slices/authFormSlice";
 import { toggleBackground } from "@/store/slices/backgroundSlice";
 import { toggleEnterLogIn } from "@/store/slices/logInSlice";
 import styles from "./autorisation.module.scss";
+import type { FC } from "react";
 
 interface RegisterFormProps {
   setAuthType: (authType: boolean) => void;

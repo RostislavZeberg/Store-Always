@@ -1,10 +1,11 @@
 // src\hooks\useLocalStorageAccount.ts
-import { useState } from 'react';
+"use client";
+import { useState } from "react";
 
 export const useLocalStorageAccount = <T>(key: string, initialValue: T) => {
   const [storedValue, setStoredValue] = useState<T>(() => {
     try {
-      if (typeof window === 'undefined') {
+      if (typeof window === "undefined") {
         return initialValue;
       }
       const item = window.localStorage.getItem(key);
@@ -18,7 +19,7 @@ export const useLocalStorageAccount = <T>(key: string, initialValue: T) => {
   const setValue = (value: T) => {
     try {
       setStoredValue(value);
-      if (typeof window !== 'undefined') {
+      if (typeof window !== "undefined") {
         window.localStorage.setItem(key, JSON.stringify(value));
       }
     } catch (error) {

@@ -1,5 +1,6 @@
 // src\modal\AuthForm\LoginForm.tsx
-import { FC, useState } from "react";
+"use client";
+import { useState } from "react";
 import { useRegisterForm } from "@/hooks/useRegisterForm";
 import { useLocalStorageAccount } from "@/hooks/useLocalStorageAccount";
 import { LoginFormData, loginSchema } from "@/utils/validationAccountSchema";
@@ -8,6 +9,7 @@ import { toggleAuthForm } from "@/store/slices/authFormSlice";
 import { toggleBackground } from "@/store/slices/backgroundSlice";
 import { toggleEnterLogIn } from "@/store/slices/logInSlice";
 import styles from "./autorisation.module.scss";
+import type { FC } from "react";
 
 interface LoginFormProps {
   setAuthType: (authType: boolean) => void;
