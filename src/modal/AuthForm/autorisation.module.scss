@@ -10,19 +10,34 @@
   justify-content: center;
   flex-direction: column;
   gap: 24px;
-  border-radius: 24px;
-  padding: 24px 20px;
-  width: 376px;
+  border-radius: 20px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 420px;
   z-index: 25;
-  background-color: #fff;
+  background-color: #1E293B; // Тёмный фон модального окна
+  border: 1px solid #334155; // Тонкая граница для контраста
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6); // Глубокая тень
   transform: translate(-50%, -50%);
+
+  .logo {
+    margin-bottom: 8px;
+  }
 
   .form {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+    align-items: stretch;
+    gap: 16px;
     width: 100%;
+
+    &__title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-bottom: 8px;
+    }
 
     &__item {
       position: relative;
@@ -30,102 +45,121 @@
     }
 
     &__input {
-      padding: 16px;
+      padding: 14px 16px;
       width: 100%;
-      border: none;
+      border: 1px solid #334155;
       outline: none;
-      border-radius: 12px;
-      color: #868695;
-      background-color: #f1f1f5;
-      cursor: pointer;
-      transition: background-color .3s;
-    }
+      border-radius: 10px;
+      color: #F8FAFC;
+      background-color: #0F172A; // Очень тёмный фон для инпута
+      font-size: 15px;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 
-    &__input:hover {
-      background-color: #e8e8f0;
+      &::placeholder {
+        color: #64748B; // Приглушенный текст плейсхолдера
+      }
+
+      &:hover {
+        border-color: #475569;
+        background-color: #162032;
+      }
+
+      &:focus {
+        border-color: #2563EB; // Синий цвет из логотипа при фокусе
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        background-color: #0F172A;
+      }
     }
 
     &__btn-block {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 8px;
     }
 
     .error {
-      @include mixins.absoluteCenter;
-      padding: 16px;
-      width: fit-content;
-      height: fit-content;
-      border: 1px solid red;
-      border-radius: 5px;
-      background-color: #fff;
-      z-index: 10;
-      color: red;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      width: 100%;
+      border: 1px solid #F87171;
+      border-radius: 8px;
+      background-color: rgba(248, 113, 113, 0.1);
+      color: #FCA5A5;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
     }
   }
 
   .btn-closed--autorisation {
     position: absolute;
-    top: 0px;
-    right: 0px;
+    top: 16px;
+    right: 16px;
+
+    // Переопределяем цвет крестика для темного фона
+    &::before,
+    &::after {
+      background-color: #94A3B8;
+    }
+
+    &:hover::before,
+    &:hover::after {
+      background-color: #F59E0B; // Янтарный при наведении (из логотипа)
+    }
   }
 
-  .logo-modal {
-    width: 180px;
-    height: 42px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    background-image: url(/logo.svg);
-    background-color: rgb(167, 58, 253);
-    box-shadow: 0 0 11px 9px rgb(167, 58, 253);
-  }
-
-  &__info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    font-size: 12px;
-    color: var(--text-secondary);
-  }
-
-  .btn-change {
-    font-weight: 700;
+  .password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    user-select: none;
     font-size: 18px;
-    line-height: 133%;
-    color: #000;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 1;
+    }
   }
 
-  &__button {
-    text-align: center;
-    border-color: initial;
-    border-radius: 28px;
-    width: 340px;
-    height: 56px;
-    background-color: #6a5dc2;
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 133%;
-    color: #fff;
-  }
+  .btn-secondary {
+    background-color: transparent;
+    border: 1px solid #334155;
+    color: #94A3B8;
 
-  &__button:hover {
-    color: var(--primary-hover);
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: #475569;
+      color: #F8FAFC;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
   }
 
   .btn-account {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-  }
+    gap: 16px;
+    width: 100%;
+    text-align: center;
 
-  input::-webkit-input-placeholder {
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 133%;
-    color: rgba(0, 0, 0, 0.4);
+    &__text {
+      color: #94A3B8;
+      font-size: 15px;
+      line-height: 1.5;
+
+      strong {
+        color: #F8FAFC;
+      }
+    }
   }
 
   .vestibule {
@@ -133,27 +167,19 @@
     flex-direction: column;
     align-items: center;
     gap: 24px;
-  }
 
-  .vestibule-none {
-    display: none;
-  }
+    &__title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 22px;
+      color: #F8FAFC;
+    }
 
-  .vestibule__title {
-    text-align: center;
-    font-weight: 700;
-    font-size: 24px;
-    line-height: 133%;
-    color: #000;
+    &__descr {
+      max-width: 300px;
+      text-align: center;
+      color: #94A3B8;
+      font-size: 15px;
+    }
   }
-
-  .vestibule__descr {
-    max-width: 300px;
-    text-align: center;
-  }
-}
-
-.btn-closed--form {
-  top: 0;
-  right: 0;
 }

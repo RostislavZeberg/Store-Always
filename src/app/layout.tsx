@@ -1,23 +1,22 @@
 // src\app\layout.tsx
 import { Inter } from "next/font/google";
 import { ReduxProvider } from "./ReduxProvider";
-import type { Metadata } from "next";
-
-import { Header } from "@/components/Header/Header";
-import { Footer } from "@/components/Footer/Footer";
+import { Header } from "@/components/Header";
+import { AuthForm } from "@/modal/AuthForm";
+import { Background } from "@/components/Background";
+import { Footer } from "@/components/Footer";
 import "@/styles/globals.scss";
-import { Background } from "@/components/Background/Background";
-import { AuthForm } from "@/modal/AuthForm/AuthForm";
+import type { Metadata } from "next";
 
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  preload: true, // Разрешаем предзагрузку шрифта
+  preload: true,
 });
 
 export const metadata: Metadata = {
-  title: "Shop Online",
-  description: "There is a huge selection of products in our Shop Online",
+  title: "Store Always",
+  description: "There is a huge selection of products in our Store Always",
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "any" }],
   },

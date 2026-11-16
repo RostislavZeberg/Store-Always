@@ -1,16 +1,15 @@
 // src\components\Product\Product.tsx
-'use client';
+"use client";
 import Link from "next/link";
-import { useCallback, type FC } from "react";
-import Image from 'next/image';
-
+import Image from "next/image";
+import { useCallback } from "react";
 import { useProductData } from "@/hooks/useProductData";
 import { BtnFavorite } from "@/components/BtnFavorite";
-import { IProductTotal } from "@/types/productsTypes";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { addToCart } from "@/store/slices/cartSlice";
 import styles from "./product.module.scss";
-
+import type { FC } from "react";
+import type { IProductTotal } from "@/types/productsTypes";
 
 interface ProductProps {
   product: IProductTotal;
@@ -18,11 +17,17 @@ interface ProductProps {
   isLoading: boolean;
 }
 
-export const Product: FC<ProductProps> = ({ product, isPriority, isLoading }) => {
+export const Product: FC<ProductProps> = ({
+  product,
+  isPriority,
+  isLoading,
+}) => {
   const dispatch = useAppDispatch();
   const { checkIsFavorite } = useProductData();
-  const currentCurrency = useAppSelector((state) => state.currencySlice.currentCurrency);
-  
+  const currentCurrency = useAppSelector(
+    (state) => state.currencySlice.currentCurrency,
+  );
+
   const nf = new Intl.NumberFormat();
 
   const convertPrice = (price: number) => {
@@ -32,7 +37,7 @@ export const Product: FC<ProductProps> = ({ product, isPriority, isLoading }) =>
   const isFavorite = checkIsFavorite(product.id);
 
   const handleToggleCart = useCallback(() => {
-    dispatch(addToCart(product.id))
+    dispatch(addToCart(product.id));
   }, [dispatch, product.id]);
 
   return (
@@ -52,12 +57,14 @@ export const Product: FC<ProductProps> = ({ product, isPriority, isLoading }) =>
           </div>
           <div className={styles.item__block}>
             <div className={styles.item__descr}>
-              <p className={styles['item__price']}>{convertPrice(product.price)} {currentCurrency.symbol}</p>
-              <p className={styles['item__category']}>
+              <p className={styles["item__price"]}>
+                {convertPrice(product.price)} {currentCurrency.symbol}
+              </p>
+              <p className={styles["item__category"]}>
                 Категория: {product.category.title}
               </p>
               <h2 className={styles.item__title}>{product.title}</h2>
-              <div className='item__color color'>
+              <div className="item__color color">
                 <p className="color__title">Цвет:</p>
                 {product.colors.map((color) => (
                   <span
@@ -73,12 +80,16 @@ export const Product: FC<ProductProps> = ({ product, isPriority, isLoading }) =>
           </div>
         </Link>
 
-        <button onClick={handleToggleCart} className="btn btn-reset" aria-label="Заказать">
+        <button
+          onClick={handleToggleCart}
+          className="btn btn-reset"
+          aria-label="Заказать"
+        >
           <span className="btn-order__icon" />
           <span>Заказать</span>
         </button>
       </div>
       <BtnFavorite isFavorite={isFavorite} id={product.id} />
     </li>
-  )
-}
+  );
+};

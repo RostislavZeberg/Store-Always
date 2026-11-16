@@ -4,7 +4,7 @@ import { useLoadShopData } from "@/hooks/useLoadShopData";
 import { useAppSelector } from "@/store/hooks";
 import { Loader } from "../Loader/Loader";
 import { ErrorMessage } from "../ErrorMessage";
-import { Product } from "../Product/Product";
+import { Product } from "../Product";
 import { useFavorites } from "@/hooks/useFavorites";
 import styles from "./products-list.module.scss";
 

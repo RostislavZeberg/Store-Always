@@ -1,37 +1,44 @@
 // src\components\Orders\Orders.tsx
-'use client';
-import { useEffect, useState } from 'react';
-import { useAppSelector } from '@/store/hooks';
-import Link from 'next/link';
-import Image from 'next/image';
-import { OrderItem } from '@/store/slices/ordersSlice';
-import styles from './orders.module.scss';
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { useAppSelector } from "@/store/hooks";
+import { OrderItem } from "@/store/slices/ordersSlice";
+import styles from "./orders.module.scss";
 
 export const Orders = () => {
   const orders = useAppSelector((state) => state.ordersSlice.orders || []);
-  const [groupedOrders, setGroupedOrders] = useState<Record<string, OrderItem[]>>({});
-  const currentCurrency = useAppSelector((state) => state.currencySlice.currentCurrency);
+  const [groupedOrders, setGroupedOrders] = useState<
+    Record<string, OrderItem[]>
+  >({});
+  const currentCurrency = useAppSelector(
+    (state) => state.currencySlice.currentCurrency,
+  );
 
   useEffect(() => {
     // Группируем заказы по orderId
-    const grouped = orders.reduce((acc, order) => {
-      if (!acc[order.orderId]) {
-        acc[order.orderId] = [];
-      }
-      acc[order.orderId].push(order);
-      return acc;
-    }, {} as Record<string, OrderItem[]>);
+    const grouped = orders.reduce(
+      (acc, order) => {
+        if (!acc[order.orderId]) {
+          acc[order.orderId] = [];
+        }
+        acc[order.orderId].push(order);
+        return acc;
+      },
+      {} as Record<string, OrderItem[]>,
+    );
 
     setGroupedOrders(grouped);
   }, [orders]);
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('ru-RU', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
+    return new Date(dateString).toLocaleDateString("ru-RU", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   };
 
@@ -62,14 +69,20 @@ export const Orders = () => {
           <div key={orderId} className={styles.order}>
             <div className={styles.orderHeader}>
               <div className={styles.orderInfo}>
-                <h2>Заказ #{orderId.split('-')[1]}</h2>
-                <p className={styles.orderDate}>{formatDate(orderItems[0].orderDate)}</p>
+                <h2>Заказ #{orderId.split("-")[1]}</h2>
+                <p className={styles.orderDate}>
+                  {formatDate(orderItems[0].orderDate)}
+                </p>
                 <p className={styles.orderStatus}>
                   Статус: {getStatusText(orderItems[0].status)}
                 </p>
               </div>
               <div className={styles.orderTotal}>
-                Итого: {new Intl.NumberFormat('ru-RU').format(calculateOrderTotal(orderItems))} {currentCurrency.symbol}
+                Итого:{" "}
+                {new Intl.NumberFormat("ru-RU").format(
+                  calculateOrderTotal(orderItems),
+                )}{" "}
+                {currentCurrency.symbol}
               </div>
             </div>
 
@@ -88,15 +101,24 @@ export const Orders = () => {
 
                   <div className={styles.itemDetails}>
                     <h3 className={styles.itemTitle}>{item.product.title}</h3>
-                    <p className={styles.itemCategory}>{item.product.category.title}</p>
-                    <p className={styles.itemQuantity}>Количество: {item.quantity}</p>
+                    <p className={styles.itemCategory}>
+                      {item.product.category.title}
+                    </p>
+                    <p className={styles.itemQuantity}>
+                      Количество: {item.quantity}
+                    </p>
                     <p className={styles.itemPrice}>
-                      Цена: {new Intl.NumberFormat('ru-RU').format(item.product.price * currentCurrency.rate)} {currentCurrency.symbol}
+                      Цена:{" "}
+                      {new Intl.NumberFormat("ru-RU").format(
+                        item.product.price * currentCurrency.rate,
+                      )}{" "}
+                      {currentCurrency.symbol}
                     </p>
                   </div>
 
                   <div className={styles.itemTotal}>
-                    {new Intl.NumberFormat('ru-RU').format(item.totalPrice)} {currentCurrency.symbol}
+                    {new Intl.NumberFormat("ru-RU").format(item.totalPrice)}{" "}
+                    {currentCurrency.symbol}
                   </div>
                 </div>
               ))}
@@ -104,16 +126,18 @@ export const Orders = () => {
           </div>
         ))}
       </div>
-      <Link href={'/'} className={`${styles['btn-orders']} btn btn-reset`}>← Продолжить покупки</Link>
+      <Link href={"/"} className={`${styles["btn-orders"]} btn btn-reset`}>
+        ← Продолжить покупки
+      </Link>
     </div>
   );
-}
+};
 
 function getStatusText(status: string) {
   const statusMap: Record<string, string> = {
-    'pending': 'В обработке',
-    'completed': 'Завершен',
-    'cancelled': 'Отменен'
+    pending: "В обработке",
+    completed: "Завершен",
+    cancelled: "Отменен",
   };
   return statusMap[status] || status;
 }

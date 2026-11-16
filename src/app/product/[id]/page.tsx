@@ -1,16 +1,15 @@
 // src\app\product\[id]\page.tsx
 "use client";
+import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { use, useEffect, useState } from 'react';
-import Image from 'next/image';
-
 import { getProductById } from '@/services/api';
 import { useProductData } from '@/hooks/useProductData';
 import { BtnFavorite } from '@/components/BtnFavorite';
 import { IProduct } from '@/types/productsTypes';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { addToCart } from '@/store/slices/cartSlice';
-import Link from 'next/link';
 import styles from "./page.module.scss";
 
 export default function ProductPage({ params }: { params: Promise<{ id: string }> }) {

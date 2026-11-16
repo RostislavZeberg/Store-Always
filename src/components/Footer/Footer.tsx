@@ -1,9 +1,8 @@
 // src\components\Footer\Footer.tsx
-"use client"; // Обязательно, так как используем useState
-
+"use client";
 import { useState } from "react";
-import styles from "./footer.module.scss";
 import Link from "next/link";
+import styles from "./footer.module.scss";
 
 export const Footer = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);

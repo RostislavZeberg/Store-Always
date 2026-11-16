@@ -1,13 +1,13 @@
 // src\components\FavoritesList\FavoritesList.tsx
 "use client";
+import Link from "next/link";
 import { useAppSelector } from "@/store/hooks";
 import { Loader } from "@/components/Loader/Loader";
 import { ErrorMessage } from "@/components/ErrorMessage";
-import { Product } from "@/components/Product/Product";
+import { Product } from "@/components/Product";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useLoadShopData } from "@/hooks/useLoadShopData";
 import styles from "./favorites-list.module.scss";
-import Link from "next/link";
 
 export const FavoritesList = () => {
   useLoadShopData();

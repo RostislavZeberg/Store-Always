@@ -2,7 +2,6 @@
 "use client"
 import { RootState } from "@/store/store";
 import { useEffect } from "react";
-
 import { useSelector } from "react-redux";
 import styles from "./background.module.scss";
 

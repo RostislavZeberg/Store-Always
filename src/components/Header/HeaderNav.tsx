@@ -2,12 +2,11 @@
 "use client";
 import { useSelector } from "react-redux";
 import Link from "next/link";
-
-import type { RootState } from "../../store/store";
 import { toggleBackground } from "../../store/slices/backgroundSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toggleAuthForm } from "@/store/slices/authFormSlice";
 import styles from "./header.module.scss";
+import type { RootState } from "../../store/store";
 
 type Props = {
   isOpen: boolean;

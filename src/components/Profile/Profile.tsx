@@ -1,17 +1,17 @@
 // src\components\Profile\Profile.tsx
 "use client";
 
-import { useState, useEffect } from "react";
 import Image from "next/image";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toggleEnterLogIn } from "@/store/slices/logInSlice";
-import styles from "./profile.module.scss";
 import { DeliveryAddresses } from "./DeliveryAddresses";
 import { OrderHistory } from "./OrderHistory";
 import { PaymentMethods } from "./PaymentMethods";
 import { UserPreferences } from "./UserPreferences";
-import { Address, PaymentCard, UserData } from "@/types/profileTypes";
+import styles from "./profile.module.scss";
+import type { Address, PaymentCard, UserData } from "@/types/profileTypes";
 
 export const Profile = () => {
   const router = useRouter();
@@ -29,13 +29,10 @@ export const Profile = () => {
     confirmPassword: "",
   });
   const [message, setMessage] = useState("");
-
-  // Состояния для новых функций
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [paymentCards, setPaymentCards] = useState<PaymentCard[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Получаем данные пользователя из localStorage
   useEffect(() => {
     if (typeof window !== "undefined") {
       const storedData = localStorage.getItem("userData");
@@ -67,7 +64,6 @@ export const Profile = () => {
     }
   }, []);
 
-  // Если пользователь не авторизован, перенаправляем на главную
   useEffect(() => {
     if (!isEnterLogIn && !isLoading) {
       router.push("/");
@@ -85,7 +81,6 @@ export const Profile = () => {
   const handleSaveChanges = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Проверка на совпадение нового пароля и подтверждения
     if (
       formData.newPassword &&
       formData.newPassword !== formData.confirmPassword
@@ -94,13 +89,11 @@ export const Profile = () => {
       return;
     }
 
-    // Проверка текущего пароля (если меняем пароль)
     if (formData.newPassword && formData.password !== userData?.password) {
       setMessage("Текущий пароль неверен");
       return;
     }
 
-    // Обновляем данные пользователя
     const updatedUserData = {
       ...userData,
       email: formData.email,
@@ -114,7 +107,6 @@ export const Profile = () => {
     setIsEditing(false);
     setMessage("Данные успешно обновлены");
 
-    // Сбрасываем сообщение через 3 секунды
     setTimeout(() => setMessage(""), 3000);
   };
 
@@ -208,7 +200,7 @@ export const Profile = () => {
                     width={80}
                     height={80}
                     className={styles.avatarImage}
-                    style={{ width: "100%", height: "auto" }} 
+                    style={{ width: "100%", height: "auto" }}
                   />
                 ) : (
                   <div className={styles.avatarPlaceholder}>

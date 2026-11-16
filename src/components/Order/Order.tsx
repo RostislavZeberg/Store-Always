@@ -1,53 +1,45 @@
 // src\components\Order\Order.tsx
-'use client';
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import Image from 'next/image';
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAppSelector, useAppDispatch } from "@/store/hooks";
+import { clearCart } from "@/store/slices/cartSlice";
+import { addOrder } from "@/store/slices/ordersSlice";
+import styles from "./order.module.scss";
+import type { IProductTotal } from "@/types/productsTypes";
+import type { FormData } from "@/types/index";
 
-import { useAppSelector, useAppDispatch } from '@/store/hooks';
-import { clearCart } from '@/store/slices/cartSlice';
-import { IProductTotal } from '@/types/productsTypes';
-import styles from './order.module.scss';
-import { addOrder } from '@/store/slices/ordersSlice';
-
-// Интерфейс для данных формы
-interface FormData {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
-  address: string;
-  city: string;
-  postalCode: string;
-  paymentMethod: 'card' | 'cash';
-  comments: string;
-}
-
-export default function Order() {
+export const Order = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const cartItems = useAppSelector((state) => state.cartSlice.cartItems || {});
 
-  // Получаем все товары из состояния
-  const allProducts = useAppSelector((state) => state.productsSlice.items || []);
+  const allProducts = useAppSelector(
+    (state) => state.productsSlice.items || [],
+  );
 
-  const [products, setProducts] = useState<{ product: IProductTotal, quantity: number }[]>([]);
+  const [products, setProducts] = useState<
+    { product: IProductTotal; quantity: number }[]
+  >([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState<FormData>({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    address: '',
-    city: '',
-    postalCode: '',
-    paymentMethod: 'card',
-    comments: ''
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    address: "",
+    city: "",
+    postalCode: "",
+    paymentMethod: "card",
+    comments: "",
   });
   const [isOrderCompleted] = useState(false);
-  const currentCurrency = useAppSelector((state) => state.currencySlice.currentCurrency);
+  const currentCurrency = useAppSelector(
+    (state) => state.currencySlice.currentCurrency,
+  );
 
   const nf = new Intl.NumberFormat();
 
@@ -56,8 +48,12 @@ export default function Order() {
   };
 
   useEffect(() => {
-    if (Object.keys(cartItems).length === 0 && !isLoading && !isOrderCompleted) {
-      router.push('/cart');
+    if (
+      Object.keys(cartItems).length === 0 &&
+      !isLoading &&
+      !isOrderCompleted
+    ) {
+      router.push("/cart");
     }
   }, [cartItems, isLoading, router, isOrderCompleted]);
 
@@ -67,30 +63,34 @@ export default function Order() {
     try {
       const productData = [];
       for (const [productId, quantity] of Object.entries(cartItems)) {
-        const product = allProducts.find(p => p.id === parseInt(productId));
+        const product = allProducts.find((p) => p.id === parseInt(productId));
         if (product) {
           productData.push({ product, quantity });
         }
       }
       setProducts(productData);
     } catch (error) {
-      console.error('Error loading cart products:', error);
+      console.error("Error loading cart products:", error);
     } finally {
       setIsLoading(false);
     }
   }, [cartItems, allProducts]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
   const calculateTotal = () => {
     return products.reduce((total, item) => {
-      return total + (item.product.price * item.quantity);
+      return total + item.product.price * item.quantity;
     }, 0);
   };
 
@@ -107,20 +107,22 @@ export default function Order() {
           quantity,
           orderDate,
           orderId,
-          status: 'pending' as const,
+          status: "pending" as const,
           totalPrice: product.price * quantity * currentCurrency.rate,
         };
         dispatch(addOrder(orderItem));
       });
 
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise((resolve) => setTimeout(resolve, 1500));
 
       dispatch(clearCart());
 
-      router.push('/order-success');
+      router.push("/order-success");
     } catch (error) {
-      console.error('Error submitting order:', error);
-      alert('Произошла ошибка при оформлении заказа. Пожалуйста, попробуйте еще раз.');
+      console.error("Error submitting order:", error);
+      alert(
+        "Произошла ошибка при оформлении заказа. Пожалуйста, попробуйте еще раз.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -149,7 +151,9 @@ export default function Order() {
 
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
-                <label htmlFor="firstName" className={styles.label}>Имя *</label>
+                <label htmlFor="firstName" className={styles.label}>
+                  Имя *
+                </label>
                 <input
                   type="text"
                   id="firstName"
@@ -162,7 +166,9 @@ export default function Order() {
               </div>
 
               <div className={styles.formGroup}>
-                <label htmlFor="lastName" className={styles.label}>Фамилия *</label>
+                <label htmlFor="lastName" className={styles.label}>
+                  Фамилия *
+                </label>
                 <input
                   type="text"
                   id="lastName"
@@ -177,7 +183,9 @@ export default function Order() {
 
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
-                <label htmlFor="email" className={styles.label}>Email *</label>
+                <label htmlFor="email" className={styles.label}>
+                  Email *
+                </label>
                 <input
                   type="email"
                   id="email"
@@ -190,7 +198,9 @@ export default function Order() {
               </div>
 
               <div className={styles.formGroup}>
-                <label htmlFor="phone" className={styles.label}>Телефон *</label>
+                <label htmlFor="phone" className={styles.label}>
+                  Телефон *
+                </label>
                 <input
                   type="tel"
                   id="phone"
@@ -208,7 +218,9 @@ export default function Order() {
             <h2 className={styles.sectionTitle}>Адрес доставки</h2>
 
             <div className={styles.formGroup}>
-              <label htmlFor="address" className={styles.label}>Адрес *</label>
+              <label htmlFor="address" className={styles.label}>
+                Адрес *
+              </label>
               <input
                 type="text"
                 id="address"
@@ -223,7 +235,9 @@ export default function Order() {
 
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
-                <label htmlFor="city" className={styles.label}>Город *</label>
+                <label htmlFor="city" className={styles.label}>
+                  Город *
+                </label>
                 <input
                   type="text"
                   id="city"
@@ -236,7 +250,9 @@ export default function Order() {
               </div>
 
               <div className={styles.formGroup}>
-                <label htmlFor="postalCode" className={styles.label}>Почтовый индекс</label>
+                <label htmlFor="postalCode" className={styles.label}>
+                  Почтовый индекс
+                </label>
                 <input
                   type="text"
                   id="postalCode"
@@ -258,7 +274,7 @@ export default function Order() {
                   type="radio"
                   name="paymentMethod"
                   value="card"
-                  checked={formData.paymentMethod === 'card'}
+                  checked={formData.paymentMethod === "card"}
                   onChange={handleInputChange}
                   className={styles.radioInput}
                 />
@@ -270,7 +286,7 @@ export default function Order() {
                   type="radio"
                   name="paymentMethod"
                   value="cash"
-                  checked={formData.paymentMethod === 'cash'}
+                  checked={formData.paymentMethod === "cash"}
                   onChange={handleInputChange}
                   className={styles.radioInput}
                 />
@@ -300,7 +316,7 @@ export default function Order() {
             className={styles.submitButton}
             disabled={isSubmitting}
           >
-            {isSubmitting ? 'Оформление...' : 'Подтвердить заказ'}
+            {isSubmitting ? "Оформление..." : "Подтвердить заказ"}
           </button>
         </form>
 
@@ -326,7 +342,8 @@ export default function Order() {
                 </div>
 
                 <div className={styles.itemPrice}>
-                  {nf.format(Number(convertPrice(product.price)) * quantity)} {currentCurrency.symbol}
+                  {nf.format(Number(convertPrice(product.price)) * quantity)}{" "}
+                  {currentCurrency.symbol}
                 </div>
               </div>
             ))}
@@ -334,17 +351,16 @@ export default function Order() {
 
           <div className={styles.total}>
             <span>Итого:</span>
-            <span>{nf.format(Number(calculateTotal()))} {currentCurrency.symbol}</span>
+            <span>
+              {nf.format(Number(calculateTotal()))} {currentCurrency.symbol}
+            </span>
           </div>
 
-          <Link
-            href="/cart"
-            className={styles.backLink}
-          >
+          <Link href="/cart" className={styles.backLink}>
             ← Вернуться в корзину
           </Link>
         </div>
       </div>
     </div>
   );
-}
+};

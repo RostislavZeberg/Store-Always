@@ -5,74 +5,90 @@
     @include mixins.absoluteCenterHorizontal;
     display: flex;
     flex-direction: column;
-    padding: 16px;
-    width: fit-content;
+    padding: 24px;
+    width: 100%;
+    max-width: 500px;
     height: fit-content;
     overflow: hidden;
-    border-radius: 5px;
-    background-color: #5c4fc2;
+    border-radius: 16px;
+    background-color: #1E293B; // Slate 800
+    border: 1px solid #334155;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     transform-origin: center;
 
     &__price {
       display: flex;
       flex-direction: column;
+      gap: 12px;
     }
 
     &__title {
-      margin-bottom: 10px;
+      margin-bottom: 16px;
       text-align: center;
       font-size: 20px;
-      color: #fff;
+      font-weight: 600;
+      color: #F8FAFC;
     }
 
     &__label {
-      margin-bottom: 7px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
     }
 
     &__title--label {
       display: block;
-      margin-right: 7px;
-      margin-bottom: 7px;
-      font-size: 18px;
-      color: #fff;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #94A3B8;
     }
 
     &__input,
     &__input--price {
       outline: none;
-      border: none;
-      border-radius: 5px;
-    }
+      border: 1px solid #334155;
+      border-radius: 8px;
+      background-color: #0F172A;
+      color: #F8FAFC;
+      padding: 10px 12px;
+      font-size: 15px;
+      transition: border-color 0.2s, box-shadow 0.2s;
 
-    &__input {
-      width: 100%;
-      padding: 5px;
+      &::placeholder {
+        color: #64748B;
+      }
+
+      &:hover {
+        border-color: #475569;
+      }
+
+      &:focus {
+        border-color: #2563EB;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      }
     }
 
     &__input--price {
       display: flex;
-      padding: 5px;
-      margin-bottom: 10px;
-    }
-
-    &__input:hover,
-    &__input--price:hover {
-      background-color: #e4e3ff;
+      margin-bottom: 0;
     }
 
     .btn-closed--search-detailed {
       position: absolute;
-      top: 0px;
-      right: 0px;
+      top: 16px;
+      right: 16px;
     }
 
     &__btn {
       display: flex;
-      gap: 20px;
+      gap: 12px;
+      margin-top: 8px;
     }
 
     .selected {
-      border: 2px solid #000;
-      transform: scale(1.1);
+      border: 2px solid #F59E0B !important;
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px #1E293B, 0 0 0 4px #F59E0B;
     }
   }

@@ -2,11 +2,11 @@
 "use client";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
-import styles from "./header.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { setFilters } from "@/store/slices/filterSlice";
 import { applyFilters } from "@/store/slices/productsSlice";
 import { RootState } from "@/store/store";
+import styles from "./header.module.scss";
 
 export const SearchProduct = () => {
   const [searchQuery, setSearchQuery] = useState("");

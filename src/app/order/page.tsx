@@ -1,8 +1,7 @@
 // src\app\order\page.tsx
-import Order from "@/components/Order/Order";
+
+import { Order } from "@/components/Order";
 
 export default function OrderPage() {
-  return (
-    <Order/>
-  );
+  return <Order />;
 }

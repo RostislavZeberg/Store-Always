@@ -1,20 +1,25 @@
 // src\components\Cart\Cart.tsx
-'use client';
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import Image from 'next/image';
+"use client";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
+import { useAppSelector, useAppDispatch } from "@/store/hooks";
+import {
+  addToCart,
+  removeFromCart,
+  removeAllOfItem,
+} from "@/store/slices/cartSlice";
+import styles from "./cart.module.scss";
+import type { IProductTotal } from "@/types/productsTypes";
 
-import { useAppSelector, useAppDispatch } from '@/store/hooks';
-import { addToCart, removeFromCart, removeAllOfItem } from '@/store/slices/cartSlice';
-import { IProductTotal } from '@/types/productsTypes';
-import styles from './cart.module.scss';
-
-export default function Cart() {
+export const Cart = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const cartItems = useAppSelector((state) => state.cartSlice.cartItems || {});
-  const currentCurrency = useAppSelector((state) => state.currencySlice.currentCurrency);
+  const currentCurrency = useAppSelector(
+    (state) => state.currencySlice.currentCurrency,
+  );
 
   const nf = new Intl.NumberFormat();
 
@@ -23,9 +28,13 @@ export default function Cart() {
   };
 
   // Получаем все товары из состояния (предполагая, что они хранятся в productsSlice)
-  const allProducts = useAppSelector((state) => state.productsSlice.items || []);
+  const allProducts = useAppSelector(
+    (state) => state.productsSlice.items || [],
+  );
 
-  const [products, setProducts] = useState<{ product: IProductTotal, quantity: number }[]>([]);
+  const [products, setProducts] = useState<
+    { product: IProductTotal; quantity: number }[]
+  >([]);
   const [isLoading, setIsLoading] = useState(true);
 
   // Загрузка данных о товарах в корзине
@@ -34,14 +43,14 @@ export default function Cart() {
     try {
       const productData = [];
       for (const [productId, quantity] of Object.entries(cartItems)) {
-        const product = allProducts.find(p => p.id === parseInt(productId));
+        const product = allProducts.find((p) => p.id === parseInt(productId));
         if (product) {
           productData.push({ product, quantity });
         }
       }
       setProducts(productData);
     } catch (error) {
-      console.error('Error loading cart products:', error);
+      console.error("Error loading cart products:", error);
     } finally {
       setIsLoading(false);
     }
@@ -63,13 +72,13 @@ export default function Cart() {
   // Вычисление общей стоимости
   const calculateTotal = () => {
     return products.reduce((total, item) => {
-      return total + (item.product.price * item.quantity);
+      return total + item.product.price * item.quantity;
     }, 0);
   };
 
   // Форматирование цены
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
+    return new Intl.NumberFormat("ru-RU").format(price) + " ₽";
   };
 
   if (isLoading) {
@@ -88,11 +97,10 @@ export default function Cart() {
         <div className={styles.empty}>
           <div className={styles.emptyIcon}>🛒</div>
           <h2 className={styles.emptyTitle}>Ваша корзина пуста</h2>
-          <p className={styles.emptyText}>Добавьте товары из каталога, чтобы сделать заказ</p>
-          <Link
-            href="/"
-            className={styles.catalogLink}
-          >
+          <p className={styles.emptyText}>
+            Добавьте товары из каталога, чтобы сделать заказ
+          </p>
+          <Link href="/" className={styles.catalogLink}>
             Перейти в каталог
           </Link>
         </div>
@@ -112,10 +120,15 @@ export default function Cart() {
                 </div>
 
                 <div className={styles.itemInfo}>
-                  <Link href={`/product/${product.id}`} className={styles.itemTitle}>
+                  <Link
+                    href={`/product/${product.id}`}
+                    className={styles.itemTitle}
+                  >
                     {product.title}
                   </Link>
-                  <p className={styles.itemCategory}>Категория: {product.category.title}</p>
+                  <p className={styles.itemCategory}>
+                    Категория: {product.category.title}
+                  </p>
 
                   <div className={styles.itemColors}>
                     <span>Цвет: </span>
@@ -170,8 +183,13 @@ export default function Cart() {
             <div className={styles.summaryItems}>
               {products.map(({ product, quantity }) => (
                 <div key={product.id} className={styles.summaryItem}>
-                  <span>{product.title} × {quantity}</span>
-                  <span>{nf.format(Number(convertPrice(product.price)) * quantity)} {currentCurrency.symbol}</span>
+                  <span>
+                    {product.title} × {quantity}
+                  </span>
+                  <span>
+                    {nf.format(Number(convertPrice(product.price)) * quantity)}{" "}
+                    {currentCurrency.symbol}
+                  </span>
                 </div>
               ))}
             </div>
@@ -183,15 +201,12 @@ export default function Cart() {
 
             <button
               className={styles.checkoutButton}
-              onClick={() => router.push('/order')}
+              onClick={() => router.push("/order")}
             >
               Оформить заказ
             </button>
 
-            <Link
-              href="/"
-              className={styles.continueShopping}
-            >
+            <Link href="/" className={styles.continueShopping}>
               ← Продолжить покупки
             </Link>
           </div>
@@ -199,4 +214,4 @@ export default function Cart() {
       )}
     </div>
   );
-}
+};

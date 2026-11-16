@@ -1,4 +1,16 @@
 // src/types/index.ts
+export interface FormData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  postalCode: string;
+  paymentMethod: "card" | "cash";
+  comments: string;
+}
+
 export interface User {
   id: string;
   email: string;
@@ -12,9 +24,9 @@ export interface UserPreferences {
   emailNotifications: boolean;
   smsNotifications: boolean;
   marketingEmails: boolean;
-  language: 'ru' | 'en';
-  currency: 'RUB' | 'USD' | 'EUR';
-  theme: 'light' | 'dark' | 'auto';
+  language: "ru" | "en";
+  currency: "RUB" | "USD" | "EUR";
+  theme: "light" | "dark" | "auto";
 }
 
 export interface Address {
@@ -41,7 +53,7 @@ export interface Order {
   id: string;
   date: string;
   total: number;
-  status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
+  status: "pending" | "processing" | "shipped" | "delivered" | "cancelled";
   items: OrderItem[];
 }
 

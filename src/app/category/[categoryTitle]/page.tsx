@@ -1,15 +1,15 @@
 // src\app\category\[categoryTitle]\page.tsx
 "use client";
+import Link from "next/link";
+import { useMemo } from "react";
+import { useParams } from "next/navigation";
 import { useLoadShopData } from "@/hooks/useLoadShopData";
 import { useAppSelector } from "@/store/hooks";
 import { filterProducts } from "@/utils/filterProducts";
-import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useMemo } from "react";
-import styles from "./page.module.scss";
-import { Product } from "@/components/Product/Product";
+import { Product } from "@/components/Product";
 import { ErrorMessage } from "@/components/ErrorMessage";
-import { Loader } from "@/components/Loader/Loader";
+import { Loader } from "@/components/Loader";
+import styles from "./page.module.scss";
 
 export default function CategoryPage() {
   useLoadShopData();

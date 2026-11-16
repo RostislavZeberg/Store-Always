@@ -1,18 +1,16 @@
 // src/components/Header/Header.tsx
 "use client";
-
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-
+import { SearchProductDetailed } from "@/modal/SearchProductDetailed";
 import { YourCity } from "./YourCity";
 import { CurrencySelection } from "./CurrencySelection";
 import { BtnBurger } from "./BtnBurger";
 import { SearchProduct } from "./SearchProduct";
 import { HeaderNav } from "./HeaderNav";
-import { SearchProductDetailed } from "@/modal/SearchProductDetailed/SearchProductDetailed";
-import styles from "./header.module.scss";
 import { BtnBurgerSearch } from "./BtnBurgerSearch";
+import { Logo } from "../Logo";
+import styles from "./header.module.scss";
 
 export const Header: React.FC = () => {
   const [isNavOpen, setIsNavOpen] = useState(false);
@@ -50,15 +48,9 @@ export const Header: React.FC = () => {
         </div>
         <div className={styles.bottom} ref={bottomRef}>
           <Link href="/" className={styles["header__logo"]}>
-            <Image
-              src="/logo.svg"
-              alt="Логотип"
-              priority
-              fill
-              style={{ objectFit: "contain" }}
-            />
+            <Logo className={styles.logo} />
           </Link>
-          <BtnBurgerSearch/>
+          <BtnBurgerSearch />
           <SearchProduct />
           <HeaderNav isOpen={isNavOpen} onClose={closeNav} />
           <BtnBurger

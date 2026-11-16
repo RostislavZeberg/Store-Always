@@ -1,8 +1,7 @@
 // src\app\ReduxProvider.tsx
-"use client"; 
-
+"use client";
 import { Provider } from "react-redux";
-import { store } from "@/store/store"; // Ваш Redux-store
+import { store } from "@/store/store";
 
 export function ReduxProvider({ children }: { children: React.ReactNode }) {
   return <Provider store={store}>{children}</Provider>;
