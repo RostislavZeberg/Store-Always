@@ -1,0 +1,139 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+  background-color: #1E293B;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 600px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  animation: slideUp 0.3s ease-out;
+
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #F8FAFC;
+    }
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin: 0 0 20px 0;
+    padding-right: 32px;
+  }
+
+  &__content {
+    color: #CBD5E1;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  &__lead {
+    font-size: 16px;
+    margin-bottom: 16px;
+
+    strong {
+      color: #F59E0B;
+    }
+  }
+
+  &__text {
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+
+  &__list {
+    margin: 16px 0 20px 20px;
+    padding: 0;
+    list-style-type: disc;
+
+    li {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: #94A3B8;
+
+      &::marker {
+        color: #2563EB;
+      }
+    }
+  }
+
+  &__link {
+    color: #60A5FA;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #F59E0B;
+    }
+  }
+
+  &__action {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .modal {
+    padding: 24px 20px;
+
+    &__title {
+      font-size: 20px;
+    }
+  }
+}

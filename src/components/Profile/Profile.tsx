@@ -84,7 +84,10 @@ export const Profile = () => {
 
   const handleSaveChanges = (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.newPassword && formData.newPassword !== formData.confirmPassword) {
+    if (
+      formData.newPassword &&
+      formData.newPassword !== formData.confirmPassword
+    ) {
       setMessage("Новый пароль и подтверждение не совпадают");
       return;
     }
@@ -121,7 +124,11 @@ export const Profile = () => {
   };
 
   const handleDeleteAccount = () => {
-    if (window.confirm("Вы уверены, что хотите удалить свой профиль? Это действие нельзя отменить.")) {
+    if (
+      window.confirm(
+        "Вы уверены, что хотите удалить свой профиль? Это действие нельзя отменить.",
+      )
+    ) {
       localStorage.removeItem("userData");
       localStorage.removeItem("userAddresses");
       localStorage.removeItem("userPaymentCards");
@@ -138,7 +145,9 @@ export const Profile = () => {
   };
 
   const updateAddress = (id: string, updatedAddress: Partial<Address>) => {
-    const updated = addresses.map((addr) => (addr.id === id ? { ...addr, ...updatedAddress } : addr));
+    const updated = addresses.map((addr) =>
+      addr.id === id ? { ...addr, ...updatedAddress } : addr,
+    );
     setAddresses(updated);
     localStorage.setItem("userAddresses", JSON.stringify(updated));
   };
@@ -163,7 +172,10 @@ export const Profile = () => {
   };
 
   const setDefaultCard = (id: string) => {
-    const updated = paymentCards.map((card) => ({ ...card, isDefault: card.id === id }));
+    const updated = paymentCards.map((card) => ({
+      ...card,
+      isDefault: card.id === id,
+    }));
     setPaymentCards(updated);
     localStorage.setItem("userPaymentCards", JSON.stringify(updated));
   };
@@ -184,10 +196,18 @@ export const Profile = () => {
             <div className={styles.profileHeader}>
               <div className={styles.avatar}>
                 {userData?.avatar ? (
-                  <Image src={userData.avatar} alt="Avatar" width={80} height={80} className={styles.avatarImage} style={{ width: "100%", height: "auto" }} />
+                  <Image
+                    src={userData.avatar}
+                    alt="Avatar"
+                    width={80}
+                    height={80}
+                    className={styles.avatarImage}
+                    style={{ width: "100%", height: "auto" }}
+                  />
                 ) : (
                   <div className={styles.avatarPlaceholder}>
-                    {userData?.name?.charAt(0) || userData?.email?.charAt(0).toUpperCase()}
+                    {userData?.name?.charAt(0) ||
+                      userData?.email?.charAt(0).toUpperCase()}
                   </div>
                 )}
               </div>
@@ -197,32 +217,126 @@ export const Profile = () => {
               </div>
             </div>
             <div className={styles.profileDetails}>
-              <div className={styles.detailItem}><span className={styles.detailLabel}>Имя:</span><span>{userData?.name || "Не указано"}</span></div>
-              <div className={styles.detailItem}><span className={styles.detailLabel}>Email:</span><span>{userData?.email}</span></div>
-              <div className={styles.detailItem}><span className={styles.detailLabel}>Телефон:</span><span>{userData?.phone || "Не указан"}</span></div>
+              <div className={styles.detailItem}>
+                <span className={styles.detailLabel}>Имя:</span>
+                <span>{userData?.name || "Не указано"}</span>
+              </div>
+              <div className={styles.detailItem}>
+                <span className={styles.detailLabel}>Email:</span>
+                <span>{userData?.email}</span>
+              </div>
+              <div className={styles.detailItem}>
+                <span className={styles.detailLabel}>Телефон:</span>
+                <span>{userData?.phone || "Не указан"}</span>
+              </div>
             </div>
             <div className={styles.actions}>
-              <button onClick={() => setIsEditing(true)} className={`btn-reset ${styles.btn} ${styles.editBtn}`}>Редактировать профиль</button>
+              <button
+                onClick={() => setIsEditing(true)}
+                className={`btn-reset ${styles.btn} ${styles.editBtn}`}
+              >
+                Редактировать профиль
+              </button>
             </div>
           </div>
         ) : (
           <form className={styles.editForm} onSubmit={handleSaveChanges}>
-            <div className={styles.formGroup}><label htmlFor="name">Имя:</label><input type="text" id="name" name="name" value={formData.name} onChange={handleInputChange} /></div>
-            <div className={styles.formGroup}><label htmlFor="email">Email:</label><input type="email" id="email" name="email" value={formData.email} onChange={handleInputChange} required /></div>
-            <div className={styles.formGroup}><label htmlFor="phone">Телефон:</label><input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleInputChange} /></div>
-            <div className={styles.formGroup}><label htmlFor="password">Текущий пароль:</label><input type="password" id="password" name="password" value={formData.password} onChange={handleInputChange} /></div>
-            <div className={styles.formGroup}><label htmlFor="newPassword">Новый пароль:</label><input type="password" id="newPassword" name="newPassword" value={formData.newPassword} onChange={handleInputChange} /></div>
-            <div className={styles.formGroup}><label htmlFor="confirmPassword">Подтверждение пароля:</label><input type="password" id="confirmPassword" name="confirmPassword" value={formData.confirmPassword} onChange={handleInputChange} /></div>
+            <div className={styles.formGroup}>
+              <label htmlFor="name">Имя:</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                value={formData.name}
+                onChange={handleInputChange}
+              />
+            </div>
+            <div className={styles.formGroup}>
+              <label htmlFor="email">Email:</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleInputChange}
+                required
+              />
+            </div>
+            <div className={styles.formGroup}>
+              <label htmlFor="phone">Телефон:</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value={formData.phone}
+                onChange={handleInputChange}
+              />
+            </div>
+            <div className={styles.formGroup}>
+              <label htmlFor="password">Текущий пароль:</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                value={formData.password}
+                onChange={handleInputChange}
+              />
+            </div>
+            <div className={styles.formGroup}>
+              <label htmlFor="newPassword">Новый пароль:</label>
+              <input
+                type="password"
+                id="newPassword"
+                name="newPassword"
+                value={formData.newPassword}
+                onChange={handleInputChange}
+              />
+            </div>
+            <div className={styles.formGroup}>
+              <label htmlFor="confirmPassword">Подтверждение пароля:</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                value={formData.confirmPassword}
+                onChange={handleInputChange}
+              />
+            </div>
             <div className={styles.formActions}>
-              <button type="submit" className={`btn-reset ${styles.btn} ${styles.saveBtn}`}>Сохранить</button>
-              <button type="button" onClick={() => setIsEditing(false)} className={`btn-reset ${styles.btn} ${styles.cancelBtn}`}>Отмена</button>
+              <button
+                type="submit"
+                className={`btn-reset ${styles.btn} ${styles.saveBtn}`}
+              >
+                Сохранить
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsEditing(false)}
+                className={`btn-reset ${styles.btn} ${styles.cancelBtn}`}
+              >
+                Отмена
+              </button>
             </div>
           </form>
         );
       case "addresses":
-        return <DeliveryAddresses addresses={addresses} onAddAddress={addAddress} onUpdateAddress={updateAddress} onDeleteAddress={deleteAddress} />;
+        return (
+          <DeliveryAddresses
+            addresses={addresses}
+            onAddAddress={addAddress}
+            onUpdateAddress={updateAddress}
+            onDeleteAddress={deleteAddress}
+          />
+        );
       case "payments":
-        return <PaymentMethods cards={paymentCards} onAddCard={addPaymentCard} onDeleteCard={deletePaymentCard} onSetDefaultCard={setDefaultCard} />;
+        return (
+          <PaymentMethods
+            cards={paymentCards}
+            onAddCard={addPaymentCard}
+            onDeleteCard={deletePaymentCard}
+            onSetDefaultCard={setDefaultCard}
+          />
+        );
       case "orders":
         return <OrderHistory />;
       case "preferences":
@@ -239,67 +353,100 @@ export const Profile = () => {
         {message && <div className={styles.message}>{message}</div>}
 
         <div className={styles.profileLayout}>
-          {/* Затемнение фона при открытом мобильном меню */}
           {isMobileMenuOpen && (
-            <div className={styles.sidebarOverlay} onClick={() => setIsMobileMenuOpen(false)} />
+            <div
+              className={styles.sidebarOverlay}
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
           )}
-
-          {/* Сайдбар (на мобильных выезжает слева) */}
-          <div className={`${styles.sidebar} ${isMobileMenuOpen ? styles.sidebarOpen : ""}`}>
-            <button className={styles.closeMenuBtn} onClick={() => setIsMobileMenuOpen(false)}>
+          <div
+            className={`${styles.sidebar} ${isMobileMenuOpen ? styles.sidebarOpen : ""}`}
+          >
+            <button
+              className={styles.closeMenuBtn}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
               ✕ Закрыть меню
             </button>
             <nav className={styles.nav}>
-              <button className={`${styles.navButton} ${activeTab === "profile" ? styles.active : ""}`} onClick={() => handleTabChange("profile")}>
+              <button
+                className={`${styles.navButton} ${activeTab === "profile" ? styles.active : ""}`}
+                onClick={() => handleTabChange("profile")}
+              >
                 <span className={styles.navIcon}>👤</span> Личные данные
               </button>
-              <button className={`${styles.navButton} ${activeTab === "addresses" ? styles.active : ""}`} onClick={() => handleTabChange("addresses")}>
+              <button
+                className={`${styles.navButton} ${activeTab === "addresses" ? styles.active : ""}`}
+                onClick={() => handleTabChange("addresses")}
+              >
                 <span className={styles.navIcon}>📍</span> Адреса доставки
               </button>
-              <button className={`${styles.navButton} ${activeTab === "payments" ? styles.active : ""}`} onClick={() => handleTabChange("payments")}>
+              <button
+                className={`${styles.navButton} ${activeTab === "payments" ? styles.active : ""}`}
+                onClick={() => handleTabChange("payments")}
+              >
                 <span className={styles.navIcon}>💳</span> Способы оплаты
               </button>
-              <button className={`${styles.navButton} ${activeTab === "orders" ? styles.active : ""}`} onClick={() => handleTabChange("orders")}>
+              <button
+                className={`${styles.navButton} ${activeTab === "orders" ? styles.active : ""}`}
+                onClick={() => handleTabChange("orders")}
+              >
                 <span className={styles.navIcon}>📦</span> История заказов
               </button>
-              <button className={`${styles.navButton} ${activeTab === "preferences" ? styles.active : ""}`} onClick={() => handleTabChange("preferences")}>
+              <button
+                className={`${styles.navButton} ${activeTab === "preferences" ? styles.active : ""}`}
+                onClick={() => handleTabChange("preferences")}
+              >
                 <span className={styles.navIcon}>⚙️</span> Настройки
               </button>
-              
-              <Link href="/" className={styles.navButton} onClick={() => setIsMobileMenuOpen(false)}>
+
+              <Link
+                href="/"
+                className={styles.navButton}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
                 <span className={styles.navIcon}>🛍️</span> Вернуться к покупкам
               </Link>
 
               <div className={styles.navDivider}></div>
 
-              <button className={`${styles.navButton} ${styles.logoutButton}`} onClick={handleLogout}>
+              <button
+                className={`${styles.navButton} ${styles.logoutButton}`}
+                onClick={handleLogout}
+              >
                 <span className={styles.navIcon}>🚪</span> Выйти
               </button>
-              <button className={`${styles.navButton} ${styles.deleteButton}`} onClick={handleDeleteAccount}>
+              <button
+                className={`${styles.navButton} ${styles.deleteButton}`}
+                onClick={handleDeleteAccount}
+              >
                 <span className={styles.navIcon}>🗑️</span> Удалить аккаунт
               </button>
             </nav>
           </div>
 
-          {/* Блок контента */}
           <div className={styles.content}>
-            {/* Кнопка открытия меню (видна только на мобильных) */}
-            <button className={styles.mobileMenuToggle} onClick={() => setIsMobileMenuOpen(true)}>
+            <button
+              className={styles.mobileMenuToggle}
+              onClick={() => setIsMobileMenuOpen(true)}
+            >
               <span>☰</span> Меню навигации
             </button>
 
             {/* Быстрые ссылки для мобильных */}
             <div className={styles.mobileLinks}>
-              <Link
-                href="/profile?tab=profile"
-                className={styles.mobileLink}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleTabChange("profile");
-                }}
-              >
-                <span>👤</span> Вернуться в профиль
-              </Link>
+              {activeTab !== "profile" && (
+                <Link
+                  href="/profile?tab=profile"
+                  className={styles.mobileLink}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleTabChange("profile");
+                  }}
+                >
+                  <span>👤</span> Вернуться в профиль
+                </Link>
+              )}
               <Link href="/" className={styles.mobileLink}>
                 <span>🛍️</span> Вернуться к покупкам
               </Link>
