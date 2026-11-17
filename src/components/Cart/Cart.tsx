@@ -23,11 +23,9 @@ export const Cart = () => {
 
   const nf = new Intl.NumberFormat();
 
-  const convertPrice = (price: number) => {
-    return (price * currentCurrency.rate).toFixed(0);
-  };
+  const convertPrice = (price: number) =>
+    Math.round(price * currentCurrency.rate);
 
-  // Получаем все товары из состояния (предполагая, что они хранятся в productsSlice)
   const allProducts = useAppSelector(
     (state) => state.productsSlice.items || [],
   );
@@ -37,7 +35,6 @@ export const Cart = () => {
   >([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Загрузка данных о товарах в корзине
   useEffect(() => {
     setIsLoading(true);
     try {
@@ -56,7 +53,6 @@ export const Cart = () => {
     }
   }, [cartItems, allProducts]);
 
-  // Функции для управления количеством товаров
   const handleIncrement = (productId: number) => {
     dispatch(addToCart(productId));
   };
@@ -69,17 +65,11 @@ export const Cart = () => {
     dispatch(removeAllOfItem(productId));
   };
 
-  // Вычисление общей стоимости
-  const calculateTotal = () => {
-    return products.reduce((total, item) => {
-      return total + item.product.price * item.quantity;
-    }, 0);
-  };
-
-  // Форматирование цены
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("ru-RU").format(price) + " ₽";
-  };
+  const calculateTotal = () =>
+    products.reduce(
+      (total, item) => total + item.product.price * item.quantity,
+      0,
+    );
 
   if (isLoading) {
     return (
@@ -162,7 +152,7 @@ export const Cart = () => {
                   </div>
 
                   <div className={styles.price}>
-                    {formatPrice(product.price * quantity)}
+                    {convertPrice(product.price)} {currentCurrency.symbol}
                   </div>
 
                   <button
@@ -187,7 +177,8 @@ export const Cart = () => {
                     {product.title} × {quantity}
                   </span>
                   <span>
-                    {nf.format(Number(convertPrice(product.price)) * quantity)}{" "}
+                    {nf.format(Number(convertPrice(product.price)) * quantity)}
+                    {"\u00A0"}
                     {currentCurrency.symbol}
                   </span>
                 </div>
@@ -196,7 +187,10 @@ export const Cart = () => {
 
             <div className={styles.total}>
               <span>Итого:</span>
-              <span>{formatPrice(calculateTotal())}</span>
+              <span>
+                {nf.format(convertPrice(calculateTotal()))}{" "}
+                {currentCurrency.symbol}
+              </span>
             </div>
 
             <button

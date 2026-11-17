@@ -1,5 +1,5 @@
 // src\components\ProductsList\ProductsList.tsx
-"use client"
+"use client";
 import { useLoadShopData } from "@/hooks/useLoadShopData";
 import { useAppSelector } from "@/store/hooks";
 import { Loader } from "../Loader/Loader";
@@ -15,22 +15,22 @@ export const ProductsList = () => {
   const {
     filteredItems: products,
     loading: productsLoading,
-    error: productsError
+    error: productsError,
   } = useAppSelector((state) => state.productsSlice);
 
-  const {
-    loading: categoriesLoading,
-    error: categoriesError
-  } = useAppSelector((state) => state.categoriesSlice);
+  const { loading: categoriesLoading, error: categoriesError } = useAppSelector(
+    (state) => state.categoriesSlice,
+  );
 
-  const isLoading = productsLoading || categoriesLoading;
+  const isLoading =
+    (productsLoading || categoriesLoading) && products.length === 0;
   const error = productsError || categoriesError;
 
   if (isLoading) return <Loader />;
   if (error) return <ErrorMessage message={error} />;
 
   return (
-    <ul className={`${styles['products-list']} list-reset`}>
+    <ul className={`${styles["products-list"]} list-reset`}>
       {products.map((product, index) => (
         <Product
           key={product.id}

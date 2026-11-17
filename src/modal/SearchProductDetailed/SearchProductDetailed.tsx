@@ -3,15 +3,14 @@
 import { useState, FormEvent, useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import gsap from 'gsap';
-
 import { toggleBurger } from '@/store/slices/burgerSlice';
 import { setFilters } from '@/store/slices/filterSlice';
 import { applyFilters } from '@/store/slices/productsSlice';
 import { RootState } from '@/store/store';
 import { getColors } from '@/services/api';
-import { IColor } from '@/types/productsTypes';
-import styles from './SearchProductDetailed.module.scss';
 import { useAppDispatch } from '@/store/hooks';
+import styles from './SearchProductDetailed.module.scss';
+import type { IColor } from '@/types/productsTypes';
 
 export const SearchProductDetailed = () => {
   const dispatch = useAppDispatch();

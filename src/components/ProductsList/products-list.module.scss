@@ -2,28 +2,33 @@
   .products-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 45px;
+    gap: 30px;
     padding-top: 140px;
-    padding-bottom: 30px;
-    justify-content: space-between;
-    width: 100%;
+    padding-bottom: 60px;
+    background-color: #0F172A; 
   }
 
   @media (max-width: 1710px) {
     .products-list {
-      gap: 30px;
+      gap: 24px;
     }
   }
 
   @media (max-width: 950px) {
     .products-list {
-      padding-top: 195px;
-      gap: 20px;
+      padding-top: 215px;
+      gap: 16px;
     }
   }
 
-    @media (max-width: 350px) {
+  @media (max-width: 600px) {
     .products-list {
-      padding-top: 245px;
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .products-list {
+      padding-top: 265px;
     }
   }

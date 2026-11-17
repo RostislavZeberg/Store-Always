@@ -9,7 +9,7 @@ import { toggleAuthForm } from "@/store/slices/authFormSlice";
 import { toggleBackground } from "@/store/slices/backgroundSlice";
 import { LoginForm } from "./LoginForm";
 import { RegisterForm } from "./RegisterForm";
-import { Logo } from "@/components/Logo";
+import { Logo } from "@/components/Logo/Logo";
 import styles from "./autorisation.module.scss";
 
 export const AuthForm = () => {
@@ -44,7 +44,7 @@ export const AuthForm = () => {
         aria-label="Закрыть форму"
       />
 
-      <Logo width={160} height={40} className={styles.logo} />
+      <Logo/>
 
       {authType ? (
         <LoginForm setAuthType={setAuthType} />

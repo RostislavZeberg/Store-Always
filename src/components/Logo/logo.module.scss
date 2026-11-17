@@ -1,0 +1,20 @@
+// src\components\Logo\logo.module.scss
+@use '../../styles/mixins';
+
+.logoWrapper {
+  position: relative;
+  display: inline-flex;
+  gap: 10px;
+  height: 100%;
+
+  .logoIcon {
+    @include mixins.absoluteCenter;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .logoText {
+    height: 100%;
+    z-index: 1;
+  }
+}

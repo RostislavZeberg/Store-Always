@@ -2,66 +2,72 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import { clearCart } from "@/store/slices/cartSlice";
-import { addOrder } from "@/store/slices/ordersSlice";
+import { addOrder, type OrderItem } from "@/store/slices/ordersSlice";
 import styles from "./order.module.scss";
 import type { IProductTotal } from "@/types/productsTypes";
 import type { FormData } from "@/types/index";
 
+type CartProduct = {
+  product: IProductTotal;
+  quantity: number;
+};
+
+const INITIAL_FORM_DATA: FormData = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  address: "",
+  city: "",
+  postalCode: "",
+  paymentMethod: "card",
+  comments: "",
+};
+
 export const Order = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const cartItems = useAppSelector((state) => state.cartSlice.cartItems || {});
 
+  const cartItems = useAppSelector((state) => state.cartSlice.cartItems || {});
   const allProducts = useAppSelector(
     (state) => state.productsSlice.items || [],
   );
-
-  const [products, setProducts] = useState<
-    { product: IProductTotal; quantity: number }[]
-  >([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState<FormData>({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    address: "",
-    city: "",
-    postalCode: "",
-    paymentMethod: "card",
-    comments: "",
-  });
-  const [isOrderCompleted] = useState(false);
   const currentCurrency = useAppSelector(
     (state) => state.currencySlice.currentCurrency,
   );
 
-  const nf = new Intl.NumberFormat();
+  const [products, setProducts] = useState<CartProduct[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState<FormData>(INITIAL_FORM_DATA);
 
-  const convertPrice = (price: number) => {
-    return (price * currentCurrency.rate).toFixed(0);
-  };
+  const orderCompletedRef = useRef(false);
+
+  const nf = useMemo(() => new Intl.NumberFormat(), []);
+
+  const convertPrice = useCallback(
+    (price: number) => Number((price * currentCurrency.rate).toFixed(0)),
+    [currentCurrency.rate],
+  );
 
   useEffect(() => {
     if (
       Object.keys(cartItems).length === 0 &&
       !isLoading &&
-      !isOrderCompleted
+      !orderCompletedRef.current
     ) {
-      router.push("/cart");
+      router.replace("/cart");
     }
-  }, [cartItems, isLoading, router, isOrderCompleted]);
+  }, [cartItems, isLoading, router]);
 
-  // Загрузка данных о товарах в корзине
   useEffect(() => {
     setIsLoading(true);
     try {
-      const productData = [];
+      const productData: CartProduct[] = [];
       for (const [productId, quantity] of Object.entries(cartItems)) {
         const product = allProducts.find((p) => p.id === parseInt(productId));
         if (product) {
@@ -88,38 +94,45 @@ export const Order = () => {
     }));
   };
 
-  const calculateTotal = () => {
+  const totalInCurrentCurrency = useMemo(() => {
     return products.reduce((total, item) => {
-      return total + item.product.price * item.quantity;
+      return total + convertPrice(item.product.price) * item.quantity;
     }, 0);
-  };
+  }, [products, convertPrice]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting || products.length === 0) return;
+
     setIsSubmitting(true);
+
     try {
       const orderDate = new Date().toISOString();
       const orderId = `order-${Date.now()}`;
 
       products.forEach(({ product, quantity }) => {
-        const orderItem = {
+        const orderItem: OrderItem = {
           product,
           quantity,
           orderDate,
           orderId,
-          status: "pending" as const,
+          status: "pending",
           totalPrice: product.price * quantity * currentCurrency.rate,
         };
         dispatch(addOrder(orderItem));
       });
 
+      // TODO: заменить на реальный запрос к API
       await new Promise((resolve) => setTimeout(resolve, 1500));
+
+      orderCompletedRef.current = true;
 
       dispatch(clearCart());
 
-      router.push("/order-success");
+      router.replace("/order-success");
     } catch (error) {
       console.error("Error submitting order:", error);
+      orderCompletedRef.current = false;
       alert(
         "Произошла ошибка при оформлении заказа. Пожалуйста, попробуйте еще раз.",
       );
@@ -137,7 +150,11 @@ export const Order = () => {
   }
 
   if (products.length === 0) {
-    return null; // Редирект произойдет в useEffect
+    return (
+      <div className={styles.container}>
+        <div className={styles.loading}>Перенаправление...</div>
+      </div>
+    );
   }
 
   return (
@@ -145,7 +162,11 @@ export const Order = () => {
       <h1 className={styles.title}>Оформление заказа</h1>
 
       <div className={styles.content}>
-        <form onSubmit={handleSubmit} className={styles.form}>
+        <form
+          onSubmit={handleSubmit}
+          className={styles.form}
+          noValidate={false}
+        >
           <div className={styles.formSection}>
             <h2 className={styles.sectionTitle}>Контактная информация</h2>
 
@@ -161,6 +182,7 @@ export const Order = () => {
                   value={formData.firstName}
                   onChange={handleInputChange}
                   className={styles.input}
+                  autoComplete="given-name"
                   required
                 />
               </div>
@@ -176,6 +198,7 @@ export const Order = () => {
                   value={formData.lastName}
                   onChange={handleInputChange}
                   className={styles.input}
+                  autoComplete="family-name"
                   required
                 />
               </div>
@@ -193,6 +216,7 @@ export const Order = () => {
                   value={formData.email}
                   onChange={handleInputChange}
                   className={styles.input}
+                  autoComplete="email"
                   required
                 />
               </div>
@@ -208,6 +232,8 @@ export const Order = () => {
                   value={formData.phone}
                   onChange={handleInputChange}
                   className={styles.input}
+                  autoComplete="tel"
+                  inputMode="tel"
                   required
                 />
               </div>
@@ -216,22 +242,6 @@ export const Order = () => {
 
           <div className={styles.formSection}>
             <h2 className={styles.sectionTitle}>Адрес доставки</h2>
-
-            <div className={styles.formGroup}>
-              <label htmlFor="address" className={styles.label}>
-                Адрес *
-              </label>
-              <input
-                type="text"
-                id="address"
-                name="address"
-                value={formData.address}
-                onChange={handleInputChange}
-                className={styles.input}
-                autoComplete="street-address"
-                required
-              />
-            </div>
 
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
@@ -245,6 +255,7 @@ export const Order = () => {
                   value={formData.city}
                   onChange={handleInputChange}
                   className={styles.input}
+                  autoComplete="address-level2"
                   required
                 />
               </div>
@@ -260,8 +271,26 @@ export const Order = () => {
                   value={formData.postalCode}
                   onChange={handleInputChange}
                   className={styles.input}
+                  autoComplete="postal-code"
+                  inputMode="numeric"
                 />
               </div>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label htmlFor="address" className={styles.label}>
+                Адрес *
+              </label>
+              <input
+                type="text"
+                id="address"
+                name="address"
+                value={formData.address}
+                onChange={handleInputChange}
+                className={styles.input}
+                autoComplete="street-address"
+                required
+              />
             </div>
           </div>
 
@@ -315,6 +344,7 @@ export const Order = () => {
             type="submit"
             className={styles.submitButton}
             disabled={isSubmitting}
+            aria-busy={isSubmitting}
           >
             {isSubmitting ? "Оформление..." : "Подтвердить заказ"}
           </button>
@@ -342,7 +372,7 @@ export const Order = () => {
                 </div>
 
                 <div className={styles.itemPrice}>
-                  {nf.format(Number(convertPrice(product.price)) * quantity)}{" "}
+                  {nf.format(convertPrice(product.price) * quantity)}{" "}
                   {currentCurrency.symbol}
                 </div>
               </div>
@@ -352,7 +382,7 @@ export const Order = () => {
           <div className={styles.total}>
             <span>Итого:</span>
             <span>
-              {nf.format(Number(calculateTotal()))} {currentCurrency.symbol}
+              {nf.format(totalInCurrentCurrency)} {currentCurrency.symbol}
             </span>
           </div>
 

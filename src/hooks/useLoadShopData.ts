@@ -1,26 +1,30 @@
 // src\hooks\useLoadShopData.ts
-import { useEffect } from 'react';
-
-import { useAppDispatch } from '../store/hooks';
-import { loadProductsWithCategories } from '../store/slices/productsSlice';
-import { loadCategories } from '../store/slices/categoriesSlice';
-
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { loadProductsWithCategories } from "../store/slices/productsSlice";
+import { loadCategories } from "../store/slices/categoriesSlice";
 
 export const useLoadShopData = () => {
   const dispatch = useAppDispatch();
+  const productsLoaded = useAppSelector(
+    (s) => s.productsSlice.items.length > 0,
+  );
+  const categoriesLoaded = useAppSelector(
+    (s) => s.categoriesSlice.items.length > 0,
+  );
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        await Promise.all([
-          dispatch(loadProductsWithCategories()),
-          dispatch(loadCategories())
-        ]);
-      } catch (error) {
-        console.error('Ошибка при загрузке данных:', error);
-      }
-    };
+    if (productsLoaded && categoriesLoaded) return;
 
-    fetchData();
-  }, [dispatch]);
+    (async () => {
+      try {
+        const tasks: Promise<unknown>[] = [];
+        if (!productsLoaded) tasks.push(dispatch(loadProductsWithCategories()));
+        if (!categoriesLoaded) tasks.push(dispatch(loadCategories()));
+        await Promise.all(tasks);
+      } catch (error) {
+        console.error("Ошибка при загрузке данных:", error);
+      }
+    })();
+  }, [dispatch, productsLoaded, categoriesLoaded]);
 };

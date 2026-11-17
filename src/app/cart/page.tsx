@@ -4,7 +4,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Shopping Cart | Shop Online",
-  robots: "noindex", // Чтобы поисковики не индексировали корзины
+  robots: "noindex",
 };
 
 export default function CartPage() {

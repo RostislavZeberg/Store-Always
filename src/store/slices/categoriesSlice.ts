@@ -1,17 +1,17 @@
 // src\store\slices\categoriesSlice.ts
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import type { PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
 
-import { getCategories } from '@/services/api';
-import { ICategoriesState, ICategory } from '@/types/productsTypes';
+import { getCategories } from "@/services/api";
+import { ICategoriesState, ICategory } from "@/types/productsTypes";
 
 // Создаем асинхронный thunk
 export const loadCategories = createAsyncThunk(
-  'categories/loadCategories',
+  "categories/loadCategories",
   async () => {
     const response = await getCategories();
     return response;
-  }
+  },
 );
 
 const initialState: ICategoriesState = {
@@ -21,13 +21,15 @@ const initialState: ICategoriesState = {
 };
 
 const categoriesSlice = createSlice({
-  name: 'categories',
+  name: "categories",
   initialState,
   reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(loadCategories.pending, (state) => {
-        state.loading = true;
+        if (state.items.length === 0) {
+          state.loading = true;
+        }
         state.error = null;
       })
       .addCase(
@@ -35,11 +37,11 @@ const categoriesSlice = createSlice({
         (state, action: PayloadAction<ICategory[]>) => {
           state.items = action.payload;
           state.loading = false;
-        }
+        },
       )
       .addCase(loadCategories.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || 'Failed to load categories';
+        state.error = action.error.message || "Failed to load categories";
       });
   },
 });

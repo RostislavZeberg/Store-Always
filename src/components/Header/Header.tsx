@@ -9,7 +9,7 @@ import { BtnBurger } from "./BtnBurger";
 import { SearchProduct } from "./SearchProduct";
 import { HeaderNav } from "./HeaderNav";
 import { BtnBurgerSearch } from "./BtnBurgerSearch";
-import { Logo } from "../Logo";
+import { Logo } from "../Logo/Logo";
 import styles from "./header.module.scss";
 
 export const Header: React.FC = () => {
@@ -48,7 +48,7 @@ export const Header: React.FC = () => {
         </div>
         <div className={styles.bottom} ref={bottomRef}>
           <Link href="/" className={styles["header__logo"]}>
-            <Logo className={styles.logo} />
+            <Logo/>
           </Link>
           <BtnBurgerSearch />
           <SearchProduct />
