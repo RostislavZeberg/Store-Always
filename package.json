@@ -10,10 +10,12 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.8.2",
+    "ai": "^7.0.176",
     "axios": "^1.11.0",
     "groq-sdk": "^1.6.0",
     "gsap": "^3.13.0",
     "next": "^16.4.5",
+    "openai": "^7.59.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-imask": "^7.6.1",
@@ -28,11 +30,12 @@
     "eslint-config-next": "15.4.5",
     "sass": "^1.90.0",
     "typescript": "^5",
-    "zod": "^4.0.17"
+    "zod": "^4.6.7"
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.1"
-    }
+    },
+    "picomatch": "^4.0.7"
   }
 }
