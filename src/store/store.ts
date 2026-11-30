@@ -11,6 +11,7 @@ import favoriteSlice from './slices/favoriteSlice';
 import cartSlice from './slices/cartSlice';
 import currencySlice from './slices/currencySlice';
 import ordersSlice from './slices/ordersSlice';
+import aiChatSlice from './slices/aiChatSlice';
 
 const rootReducer = combineSlices({
   burgerSlice,
@@ -24,6 +25,7 @@ const rootReducer = combineSlices({
   cartSlice,
   currencySlice,
   ordersSlice,
+  aiChatSlice,
 });
 
 export const store = configureStore({

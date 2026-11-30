@@ -7,6 +7,7 @@ import { Background } from "@/components/Background";
 import { Footer } from "@/components/Footer";
 import "@/styles/globals.scss";
 import type { Metadata } from "next";
+import { ChatWidget } from "@/components/AIChat";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -39,6 +40,7 @@ export default function RootLayout({
           <AuthForm />
           <Background />
           <Footer />
+          <ChatWidget />
         </ReduxProvider>
       </body>
     </html>

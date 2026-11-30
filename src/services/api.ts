@@ -91,8 +91,10 @@ export const createOrder = async (orderData: {
   return response.data;
 };
 
-// Товар из списка может уже содержать category (даже если IProductBase её не описывает)
-type ProductListItem = IProductBase & { category?: ICategory };
+interface RawProduct extends IProductBase {
+  categoryId?: number | string;
+  category?: ICategory;
+}
 
 export const fetchProductsWithCategories = async (): Promise<
   IProductTotal[]
@@ -102,16 +104,19 @@ export const fetchProductsWithCategories = async (): Promise<
     getCategories(),
   ]);
 
-  const products = rawProducts as ProductListItem[];
+  return (rawProducts as RawProduct[]).map((product) => {
+    if (product.category?.title) {
+      return { ...product, category: product.category };
+    }
 
-  return products.map((product) => {
-    const category = categories.find((c) => c.id === product.category?.id);
+    const catId = product.categoryId ?? product.category?.id;
+    const category = categories.find((c) => String(c.id) === String(catId));
+
     return {
       ...product,
       category: {
-        id: category?.id ?? product.category?.id ?? 0,
-        title:
-          category?.title ?? product.category?.title ?? "Unknown category",
+        id: category?.id ?? Number(catId) ?? 0,
+        title: category?.title ?? "Без категории",
       },
     };
   });
