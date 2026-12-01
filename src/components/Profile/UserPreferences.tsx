@@ -2,47 +2,77 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTheme } from "@/context/ThemeContext";
 import styles from "./profile.module.scss";
 
 export const UserPreferences = () => {
+  const { theme, setTheme } = useTheme();
+
   const [preferences, setPreferences] = useState({
     emailNotifications: true,
     smsNotifications: false,
     marketingEmails: false,
     language: "ru",
     currency: "RUB",
-    theme: "light"
   });
 
   useEffect(() => {
     const saved = localStorage.getItem("userPreferences");
     if (saved) {
-      setPreferences(JSON.parse(saved));
+      try {
+        const parsed = JSON.parse(saved);
+        // Загружаем только нетематические настройки, тема управляется через useTheme
+        setPreferences({
+          emailNotifications: parsed.emailNotifications ?? true,
+          smsNotifications: parsed.smsNotifications ?? false,
+          marketingEmails: parsed.marketingEmails ?? false,
+          language: parsed.language ?? "ru",
+          currency: parsed.currency ?? "RUB",
+        });
+      } catch (e) {
+        console.error("Failed to parse preferences", e);
+      }
     }
   }, []);
 
   const handleToggle = (key: keyof typeof preferences) => {
-    if (typeof preferences[key] === "boolean") {
-      const updated = { ...preferences, [key]: !preferences[key] };
-      setPreferences(updated);
-      localStorage.setItem("userPreferences", JSON.stringify(updated));
-    }
+    const updated = { ...preferences, [key]: !preferences[key] };
+    setPreferences(updated);
+
+    // Сохраняем всё вместе с текущей темой из контекста
+    localStorage.setItem(
+      "userPreferences",
+      JSON.stringify({ ...updated, theme }),
+    );
   };
 
   const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { name, value } = e.target;
     const updated = { ...preferences, [name]: value };
     setPreferences(updated);
-    localStorage.setItem("userPreferences", JSON.stringify(updated));
+
+    localStorage.setItem(
+      "userPreferences",
+      JSON.stringify({ ...updated, theme }),
+    );
+  };
+
+  const handleThemeChange = (newTheme: "dark" | "light" | "auto") => {
+    setTheme(newTheme);
+    // useTheme сам обновит localStorage, но для синхронности с другими полями:
+    localStorage.setItem(
+      "userPreferences",
+      JSON.stringify({ ...preferences, theme: newTheme }),
+    );
   };
 
   return (
     <div className={styles.userPreferences}>
       <h2>Настройки</h2>
-      
+
       <div className={styles.preferencesSection}>
         <h3>Уведомления</h3>
-        
+
         <div className={styles.preferenceItem}>
           <div>
             <h4>Email уведомления</h4>
@@ -57,7 +87,7 @@ export const UserPreferences = () => {
             <span className={styles.slider}></span>
           </label>
         </div>
-        
+
         <div className={styles.preferenceItem}>
           <div>
             <h4>SMS уведомления</h4>
@@ -72,7 +102,7 @@ export const UserPreferences = () => {
             <span className={styles.slider}></span>
           </label>
         </div>
-        
+
         <div className={styles.preferenceItem}>
           <div>
             <h4>Рекламные рассылки</h4>
@@ -88,10 +118,10 @@ export const UserPreferences = () => {
           </label>
         </div>
       </div>
-      
+
       <div className={styles.preferencesSection}>
         <h3>Язык и валюта</h3>
-        
+
         <div className={styles.formGroup}>
           <label htmlFor="language">Язык интерфейса</label>
           <select
@@ -104,7 +134,7 @@ export const UserPreferences = () => {
             <option value="en">English</option>
           </select>
         </div>
-        
+
         <div className={styles.formGroup}>
           <label htmlFor="currency">Валюта</label>
           <select
@@ -119,42 +149,33 @@ export const UserPreferences = () => {
           </select>
         </div>
       </div>
-      
+
       <div className={styles.preferencesSection}>
         <h3>Внешний вид</h3>
-        
+
         <div className={styles.themeSelector}>
           <button
-            className={`${styles.themeOption} ${preferences.theme === "light" ? styles.active : ""}`}
-            onClick={() => {
-              const updated = { ...preferences, theme: "light" };
-              setPreferences(updated);
-              localStorage.setItem("userPreferences", JSON.stringify(updated));
-            }}
+            className={`${styles.themeOption} ${theme === "light" ? styles.active : ""}`}
+            onClick={() => handleThemeChange("light")}
+            type="button"
           >
             <div className={styles.themeIcon}>☀️</div>
             <span>Светлая</span>
           </button>
-          
+
           <button
-            className={`${styles.themeOption} ${preferences.theme === "dark" ? styles.active : ""}`}
-            onClick={() => {
-              const updated = { ...preferences, theme: "dark" };
-              setPreferences(updated);
-              localStorage.setItem("userPreferences", JSON.stringify(updated));
-            }}
+            className={`${styles.themeOption} ${theme === "dark" ? styles.active : ""}`}
+            onClick={() => handleThemeChange("dark")}
+            type="button"
           >
             <div className={styles.themeIcon}>🌙</div>
             <span>Темная</span>
           </button>
-          
+
           <button
-            className={`${styles.themeOption} ${preferences.theme === "auto" ? styles.active : ""}`}
-            onClick={() => {
-              const updated = { ...preferences, theme: "auto" };
-              setPreferences(updated);
-              localStorage.setItem("userPreferences", JSON.stringify(updated));
-            }}
+            className={`${styles.themeOption} ${theme === "auto" ? styles.active : ""}`}
+            onClick={() => handleThemeChange("auto")}
+            type="button"
           >
             <div className={styles.themeIcon}>⚙️</div>
             <span>Авто</span>

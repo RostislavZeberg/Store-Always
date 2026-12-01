@@ -2,22 +2,22 @@
 // ЦВЕТА
 // ==========================================
 // Фоны
-$color-bg-primary: #0F172A;
-$color-bg-secondary: #1E293B;
-$color-bg-tertiary: #334155;
-$color-bg-input: #0F172A;
-$color-bg-light: #f9f9f9;
-$color-bg-hover: rgba(255, 255, 255, 0.05);
-$color-bg-active: rgba(37, 99, 235, 0.15);
+$color-bg-primary: var(--bg-primary, #0F172A);
+$color-bg-secondary: var(--bg-secondary, #1E293B);
+$color-bg-tertiary: var(--bg-tertiary, #334155);
+$color-bg-input: var(--bg-primary, #0F172A);
+$color-bg-light: var(--bg-light, #F8FAFC);
+$color-bg-hover: var(--bg-hover, rgba(0, 0, 0, 0.05));
+$color-bg-active: var(--bg-active, rgba(37, 99, 235, 0.15));
 
 // Текст
-$color-text-primary: #F8FAFC;
-$color-text-secondary: #94A3B8;
-$color-text-tertiary: #64748B;
-$color-text-muted: #CBD5E1;
-$color-text-dark: #333333;
-$color-text-dark-secondary: #666666;
-$color-text-dark-muted: #999999;
+$color-text-primary: var(--text-primary, #F8FAFC);
+$color-text-secondary: var(--text-secondary, #94A3B8);
+$color-text-tertiary: var(--text-tertiary, #64748B);
+$color-text-muted: var(--text-muted, #CBD5E1);
+$color-text-dark: var(--text-dark, #0F172A);
+$color-text-dark-secondary: var(--text-dark-secondary, #475569);
+$color-text-dark-muted: var(--text-dark-muted, #64748B);
 
 // Акценты и Основные
 $color-primary: #2563EB;

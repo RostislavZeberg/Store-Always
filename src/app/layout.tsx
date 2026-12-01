@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import "@/styles/globals.scss";
 import type { Metadata } from "next";
 import { ChatWidget } from "@/components/AIChat";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -38,14 +39,16 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.className}>
       <body>
-        <ReduxProvider>
-          <Header />
-          <>{children}</>
-          <AuthForm />
-          <Background />
-          <Footer />
-          <ChatWidget />
-        </ReduxProvider>
+        <ThemeProvider>
+          <ReduxProvider>
+            <Header />
+            <>{children}</>
+            <AuthForm />
+            <Background />
+            <Footer />
+            <ChatWidget />
+          </ReduxProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

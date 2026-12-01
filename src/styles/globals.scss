@@ -1,6 +1,48 @@
 // src\styles\globals.scss
 @use 'variables' as *;
 
+:root {
+  // Базовая ТЁМНАЯ тема
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --bg-tertiary: #334155;
+  --bg-light: #F8FAFC;
+  --bg-hover: rgba(255, 255, 255, 0.05);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #64748B;
+  --text-dark: #0F172A;
+  --text-dark-secondary: #475569;
+
+  --border-color: #334155;
+  --border-hover: #475569;
+
+  --skeleton-1: #1E293B;
+  --skeleton-2: #334155;
+}
+
+// Светлая тема (активируется через класс на body)
+body.light-theme {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F1F5F9;
+  --bg-tertiary: #E2E8F0;
+  --bg-light: #0F172A;
+  --bg-hover: rgba(0, 0, 0, 0.05);
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-tertiary: #64748B;
+  --text-dark: #FFFFFF;
+  --text-dark-secondary: #94A3B8;
+
+  --border-color: #E2E8F0;
+  --border-hover: #CBD5E1;
+
+  --skeleton-1: #F1F5F9;
+  --skeleton-2: #E2E8F0;
+}
+
 html {
   box-sizing: border-box;
 }
