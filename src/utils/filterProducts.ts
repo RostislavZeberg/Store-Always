@@ -30,7 +30,7 @@ export const filterProducts = (
         ),
       );
 
-    // Фильтрация по категории (title теперь корректный: "Самокаты" и т.д.)
+    // Фильтрация по категории 
     const categoryTitle = (product.category?.title ?? "").toLowerCase();
     const categoryMatch =
       !filters.categories?.length ||

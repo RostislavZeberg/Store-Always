@@ -15,9 +15,9 @@
   width: 100%;
   max-width: 420px;
   z-index: 25;
-  background-color: #1E293B; // Тёмный фон модального окна
-  border: 1px solid #334155; // Тонкая граница для контраста
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6); // Глубокая тень
+  background-color: #1E293B;
+  border: 1px solid #334155;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
   transform: translate(-50%, -50%);
 
   .logo {
@@ -51,12 +51,16 @@
       outline: none;
       border-radius: 10px;
       color: #F8FAFC;
-      background-color: #0F172A; // Очень тёмный фон для инпута
+      background-color: #0F172A;
+      // src\modal\AuthForm\autorisation.module.scss
+
       font-size: 15px;
       transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 
       &::placeholder {
-        color: #64748B; // Приглушенный текст плейсхолдера
+        color: #64748B;
+        // src\modal\AuthForm\autorisation.module.scss
+
       }
 
       &:hover {
@@ -65,7 +69,9 @@
       }
 
       &:focus {
-        border-color: #2563EB; // Синий цвет из логотипа при фокусе
+        border-color: #2563EB;
+        // src\modal\AuthForm\autorisation.module.scss
+
         box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
         background-color: #0F172A;
       }
@@ -100,7 +106,9 @@
     top: 16px;
     right: 16px;
 
-    // Переопределяем цвет крестика для темного фона
+
+    // src\modal\AuthForm\autorisation.module.scss
+
     &::before,
     &::after {
       background-color: #94A3B8;
@@ -108,7 +116,9 @@
 
     &:hover::before,
     &:hover::after {
-      background-color: #F59E0B; // Янтарный при наведении (из логотипа)
+      background-color: #F59E0B;
+      // src\modal\AuthForm\autorisation.module.scss
+
     }
   }
 

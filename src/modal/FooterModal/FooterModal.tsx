@@ -1,3 +1,4 @@
+// src\modal\FooterModal\FooterModal.tsx
 "use client";
 import { useEffect, useRef } from "react";
 import styles from "./footer-modal.module.scss";
