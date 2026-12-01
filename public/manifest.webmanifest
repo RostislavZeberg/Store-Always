@@ -1,0 +1,17 @@
+{
+  "name": "Store Always",
+  "short_name": "Shop",
+  "description": "There is a huge selection of products in our Store Always",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4b6cb7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

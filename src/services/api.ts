@@ -90,15 +90,6 @@ export const createOrder = async (orderData: {
   return response.data;
 };
 
-/**
- * ВАЖНО: эндпоинт /api/products НЕ возвращает category.
- * Категория есть только в детальном ответе /api/products/{id}.
- * Поэтому для каждого товара делаем параллельный запрос за деталями.
- *
- * Для текущего каталога (21 товар) это ~21 параллельных запроса — приемлемо.
- * Если товаров станет сотни — потребуется серверная агрегация
- * или параметр expand/populate на стороне API.
- */
 export const fetchProductsWithCategories = async (): Promise<
   IProductTotal[]
 > => {

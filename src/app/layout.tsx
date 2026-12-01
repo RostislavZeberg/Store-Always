@@ -1,4 +1,4 @@
-// src\app\layout.tsx
+// src/app/layout.tsx
 import { Inter } from "next/font/google";
 import { ReduxProvider } from "./ReduxProvider";
 import { Header } from "@/components/Header";
@@ -12,7 +12,7 @@ import { ChatWidget } from "@/components/AIChat";
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  preload: true,
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -24,6 +24,10 @@ export const metadata: Metadata = {
   other: {
     "theme-color": "#4b6cb7",
   },
+};
+
+export const viewport = {
+  themeColor: "#4b6cb7",
 };
 
 export default function RootLayout({
