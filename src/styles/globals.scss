@@ -1,4 +1,6 @@
 // src\styles\globals.scss
+@use 'variables' as *;
+
 html {
   box-sizing: border-box;
 }
@@ -18,10 +20,10 @@ h6,
 p,
 a {
   margin: 0;
-  font-family: 'Inter', Helvetica, sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  color: #F8FAFC;
+  font-family: $font-family-primary;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-normal;
+  color: $color-text-primary;
 }
 
 a {
@@ -37,9 +39,9 @@ img {
 
 body {
   margin: 0 auto;
-  background-color: #0F172A;
-  font-family: 'Inter', sans-serif;
-  color: #F8FAFC;
+  background-color: $color-bg-primary;
+  font-family: $font-family-primary;
+  color: $color-text-primary;
 }
 
 .list-reset {
@@ -66,9 +68,9 @@ body {
   &::before,
   &::after {
     content: "";
-    background-color: #94A3B8;
+    background-color: $color-text-secondary;
     border-radius: 1px;
-    transition: background 0.3s;
+    transition: background $transition-base;
     display: block;
     position: absolute;
     top: 50%;
@@ -88,13 +90,13 @@ body {
 
   &:hover::before,
   &:hover::after {
-    background-color: #F59E0B;
+    background-color: $color-accent;
   }
 }
 
 .container {
-  padding-left: 30px;
-  padding-right: 30px;
+  padding-left: $spacing-11;
+  padding-right: $spacing-11;
   margin: 0 auto;
   width: 100%;
   max-width: 1920px;
@@ -107,61 +109,61 @@ body {
   align-items: center;
   width: 58px;
   height: 58px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-3xl;
+  border: 1px solid $color-border-light;
   background: transparent;
   cursor: pointer;
-  transition: border-color 0.3s, background-color 0.3s;
+  transition: border-color $transition-base, background-color $transition-base;
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: $color-bg-hover;
     border-color: rgba(255, 255, 255, 0.2);
   }
 
   &__line {
     transform-origin: 0;
-    background-color: #F8FAFC;
+    background-color: $color-text-primary;
     border-radius: 3px;
     width: 26px;
     height: 3px;
-    transition: background-color 0.3s;
+    transition: background-color $transition-base;
     display: block;
     position: relative;
-  }
 
-  &__line::before,
-  &__line::after {
-    content: "";
-    transform-origin: 0;
-    background-color: #F8FAFC;
-    border-radius: 3px;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.3s;
-    display: block;
-    position: absolute;
-    left: 0;
-    transform: rotate(0);
-  }
+    &::before,
+    &::after {
+      content: "";
+      transform-origin: 0;
+      background-color: $color-text-primary;
+      border-radius: 3px;
+      width: 100%;
+      height: 100%;
+      transition: transform $transition-base;
+      display: block;
+      position: absolute;
+      left: 0;
+      transform: rotate(0);
+    }
 
-  &__line::before {
-    top: -9px;
-  }
+    &::before {
+      top: -9px;
+    }
 
-  &__line::after {
-    bottom: -9px;
-  }
+    &::after {
+      bottom: -9px;
+    }
 
-  &__line--close {
-    background: transparent;
-  }
+    &--close {
+      background: transparent;
 
-  &__line--close:before {
-    transform: translate(4px) translateZ(0) rotate(45deg);
-  }
+      &:before {
+        transform: translate(4px) translateZ(0) rotate(45deg);
+      }
 
-  &__line--close:after {
-    transform: translate(4px) translateZ(0) rotate(-45deg);
+      &:after {
+        transform: translate(4px) translateZ(0) rotate(-45deg);
+      }
+    }
   }
 }
 
@@ -169,20 +171,20 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 16px 24px;
+  gap: $spacing-4;
+  padding: $spacing-7 $spacing-9;
   width: 100%;
-  border-radius: 12px;
-  font-family: 'Inter', sans-serif;
-  font-size: 16px;
-  font-weight: 600;
+  border-radius: $radius-2xl;
+  font-family: $font-family-primary;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
   line-height: 1;
-  color: #FFFFFF;
-  background-color: #2563EB;
-  transition: background-color 0.2s, transform 0.1s;
+  color: $color-white;
+  background-color: $color-primary;
+  transition: background-color $transition-fast, transform 0.1s;
 
   &:hover {
-    background-color: #1D4ED8;
+    background-color: $color-primary-hover;
   }
 
   &:active {
@@ -192,28 +194,28 @@ body {
 
 .error-text {
   position: absolute;
-  color: #F87171;
-  font-size: 13px;
+  color: $color-error-light;
+  font-size: $font-size-base;
 }
 
 .color {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: $spacing-3;
   cursor: pointer;
 
   &__title {
     margin-right: 15px;
-    color: #94A3B8;
+    color: $color-text-secondary;
   }
 
   &__mark {
     display: block;
     width: 28px;
     height: 28px;
-    border-radius: 50%;
+    border-radius: $radius-full;
     border: 2px solid transparent;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform $transition-fast, border-color $transition-fast;
 
     &:hover {
       transform: scale(1.1);
@@ -221,7 +223,7 @@ body {
   }
 
   &__mark--white {
-    border: 2px solid #475569;
+    border: 2px solid $color-border-hover;
   }
 }
 
@@ -238,28 +240,27 @@ body {
 
 .icon-favorite path {
   fill: transparent;
-  stroke: #94A3B8;
+  stroke: $color-text-secondary;
   stroke-width: 2;
-  transition: stroke 0.3s, fill 0.3s;
+  transition: stroke $transition-base, fill $transition-base;
 }
 
 .icon-favorite:hover path {
   fill: rgba(245, 158, 11, 0.2);
-  stroke: #F59E0B;
+  stroke: $color-accent;
 }
 
 .icon-favorite--active path {
-  fill: #F59E0B;
-  stroke: #F59E0B;
+  fill: $color-accent;
+  stroke: $color-accent;
 }
 
 .error-message {
-  --error-color: #F87171;
-  --error-bg: rgba(248, 113, 113, 0.1);
-  --text-color: #FCA5A5;
-
+  --error-color: #{$color-error-light};
+  --error-bg: #{$color-error-bg};
+  --text-color: #{$color-error-text};
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: $radius-lg;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -271,7 +272,7 @@ body {
   &__content {
     display: flex;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: $spacing-2;
   }
 
   &__icon {
@@ -288,15 +289,15 @@ body {
 
   &__retry {
     background: var(--error-color);
-    color: #0F172A;
+    color: $color-bg-primary;
     border: none;
     padding: 0.25rem 0.75rem;
-    border-radius: 6px;
+    border-radius: $radius-md;
     cursor: pointer;
     align-self: flex-start;
     font-size: 0.8125rem;
-    font-weight: 600;
-    transition: opacity 0.2s;
+    font-weight: $font-weight-semibold;
+    transition: opacity $transition-fast;
 
     &:hover {
       opacity: 0.9;

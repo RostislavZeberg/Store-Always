@@ -1,57 +1,59 @@
-  // src\components\FavoritesList\favorites__list.module.scss
-  .favorites {
-    margin: 0 auto;
-    padding-top: 140px;
-    padding-left: 30px;
-    padding-bottom: 30px;
-    padding-right: 30px;
-    max-width: 1920px;
-    width: 100%;
-    background-color: #0F172A;
-    min-height: 100vh;
-  }
+// src\components\FavoritesList\favorites__list.module.scss
+@use '../../styles/variables' as *;
 
-  .title {
-    margin-bottom: 30px;
-    font-size: 28px;
-    font-weight: 700;
-    color: #F8FAFC;
+.favorites {
+  margin: 0 auto;
+  padding-top: $spacing-18;
+  padding-left: $spacing-11;
+  padding-bottom: $spacing-11;
+  padding-right: $spacing-11;
+  max-width: 1920px;
+  width: 100%;
+  background-color: $color-bg-primary;
+  min-height: 100vh;
+}
+
+.title {
+  margin-bottom: $spacing-11;
+  font-size: $font-size-6xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.products-list {
+  margin: 0 auto;
+  max-width: 1920px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-11;
+  justify-content: center;
+  width: 100%;
+  padding-bottom: $spacing-16;
+}
+
+.btn-favorite {
+  margin: 0 auto $spacing-16;
+  width: fit-content;
+}
+
+@media (max-width: 1710px) {
+  .products-list {
+    gap: $spacing-9;
+  }
+}
+
+@media (max-width: 950px) {
+  .favorites {
+    padding-top: $spacing-20;
   }
 
   .products-list {
-    margin: 0 auto;
-    max-width: 1920px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-    justify-content: center;
-    width: 100%;
-    padding-bottom: 60px;
+    gap: $spacing-7;
   }
+}
 
-  .btn-favorite {
-    margin: 0 auto 60px;
-    width: fit-content;
+@media (max-width: 350px) {
+  .favorites {
+    padding-top: $spacing-22;
   }
-
-  @media (max-width: 1710px) {
-    .products-list {
-      gap: 24px;
-    }
-  }
-
-  @media (max-width: 950px) {
-    .favorites {
-      padding-top: 205px;
-    }
-
-    .products-list {
-      gap: 16px;
-    }
-  }
-
-  @media (max-width: 350px) {
-    .favorites {
-      padding-top: 265px;
-    }
-  }
+}

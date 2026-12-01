@@ -1,45 +1,47 @@
 // src\components\Orders\orders.module.scss
+@use '../../styles/variables' as *;
+
 .orders {
-  padding: 140px 0 60px;
+  padding: $spacing-18 0 $spacing-16;
   max-width: 1200px;
   margin: 0 auto;
   width: 100%;
 }
 
 .title {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 32px;
+  font-size: $font-size-6xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-12;
   text-align: center;
-  color: #F8FAFC;
+  color: $color-text-primary;
 }
 
 .empty {
   text-align: center;
-  padding: 60px 20px;
-  background-color: #1E293B;
-  border-radius: 16px;
-  border: 1px solid #334155;
+  padding: $spacing-16 $spacing-8;
+  background-color: $color-bg-secondary;
+  border-radius: $radius-3xl;
+  border: 1px solid $color-border;
 
   p {
-    font-size: 18px;
-    margin-bottom: 24px;
-    color: #94A3B8;
+    font-size: $font-size-2xl;
+    margin-bottom: $spacing-9;
+    color: $color-text-secondary;
   }
 }
 
 .link {
   display: inline-block;
-  padding: 12px 24px;
-  background-color: #2563EB;
+  padding: $spacing-5 $spacing-9;
+  background-color: $color-primary;
   color: white;
   text-decoration: none;
-  border-radius: 10px;
-  font-weight: 600;
-  transition: background-color 0.2s, transform 0.1s;
+  border-radius: $radius-xl;
+  font-weight: $font-weight-semibold;
+  transition: background-color $transition-fast, transform 0.1s;
 
   &:hover {
-    background-color: #1D4ED8;
+    background-color: $color-primary-hover;
   }
 
   &:active {
@@ -50,19 +52,19 @@
 .ordersList {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  margin-bottom: 40px;
+  gap: $spacing-9;
+  margin-bottom: $spacing-13;
 }
 
 .order {
-  border: 1px solid #334155;
-  border-radius: 16px;
+  border: 1px solid $color-border;
+  border-radius: $radius-3xl;
   overflow: hidden;
-  background-color: #1E293B;
-  transition: border-color 0.2s;
+  background-color: $color-bg-secondary;
+  transition: border-color $transition-fast;
 
   &:hover {
-    border-color: #475569;
+    border-color: $color-border-hover;
   }
 }
 
@@ -70,59 +72,59 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 24px;
-  background-color: #0F172A;
-  border-bottom: 1px solid #334155;
+  padding: $spacing-8 $spacing-9;
+  background-color: $color-bg-primary;
+  border-bottom: 1px solid $color-border;
 
   @media (max-width: 768px) {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: $spacing-7;
   }
 }
 
 .orderInfo h2 {
-  margin: 0 0 8px 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: #F8FAFC;
+  margin: 0 0 $spacing-3 0;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
 }
 
 .orderDate {
-  margin: 0 0 8px 0;
-  color: #94A3B8;
-  font-size: 14px;
+  margin: 0 0 $spacing-3 0;
+  color: $color-text-secondary;
+  font-size: $font-size-md;
 }
 
 .orderStatus {
   margin: 0;
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-md;
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 20px;
+  padding: $spacing-1 $spacing-5;
+  border-radius: $radius-4xl;
 
   &[data-status="pending"] {
-    background-color: rgba(245, 158, 11, 0.15);
-    color: #F59E0B;
+    background-color: $color-accent-bg;
+    color: $color-accent;
   }
 
   &[data-status="completed"],
   &[data-status="delivered"] {
-    background-color: rgba(16, 185, 129, 0.15);
-    color: #10B981;
+    background-color: $color-success-bg;
+    color: $color-success;
   }
 
   &[data-status="cancelled"] {
-    background-color: rgba(239, 68, 68, 0.15);
-    color: #EF4444; // Красный для отмены
+    background-color: $color-error-bg;
+    color: $color-error;
   }
 }
 
 .orderTotal {
-  font-size: 20px;
-  font-weight: 700;
-  color: #F59E0B;
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  color: $color-accent;
 
   @media (max-width: 768px) {
     align-self: flex-end;
@@ -130,14 +132,14 @@
 }
 
 .orderItems {
-  padding: 16px 24px;
+  padding: $spacing-7 $spacing-9;
 }
 
 .orderItem {
   display: flex;
   align-items: center;
-  padding: 16px 0;
-  border-bottom: 1px solid #334155;
+  padding: $spacing-7 0;
+  border-bottom: 1px solid $color-border;
 
   &:last-child {
     border-bottom: none;
@@ -146,12 +148,12 @@
 
 .itemImage {
   flex-shrink: 0;
-  margin-right: 16px;
+  margin-right: $spacing-7;
 
   .image {
-    border-radius: 8px;
+    border-radius: $radius-lg;
     object-fit: contain;
-    background-color: #0F172A;
+    background-color: $color-bg-primary;
   }
 }
 
@@ -159,27 +161,27 @@
   flex-grow: 1;
 
   .itemTitle {
-    margin: 0 0 8px 0;
-    font-size: 16px;
-    font-weight: 600;
-    color: #F8FAFC;
+    margin: 0 0 $spacing-3 0;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
   }
 
   .itemCategory,
   .itemQuantity,
   .itemPrice {
-    margin: 4px 0;
-    font-size: 14px;
-    color: #94A3B8;
+    margin: $spacing-1 0;
+    font-size: $font-size-md;
+    color: $color-text-secondary;
   }
 }
 
 .itemTotal {
-  font-weight: 700;
-  font-size: 16px;
-  color: #F8FAFC;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-xl;
+  color: $color-text-primary;
   flex-shrink: 0;
-  margin-left: 16px;
+  margin-left: $spacing-7;
 }
 
 .btn-orders {
@@ -189,12 +191,12 @@
 
 @media (max-width: 950px) {
   .orders {
-    padding-top: 205px;
+    padding-top: $spacing-20;
   }
 }
 
 @media (max-width: 350px) {
   .orders {
-    padding-top: 265px;
+    padding-top: $spacing-22;
   }
 }

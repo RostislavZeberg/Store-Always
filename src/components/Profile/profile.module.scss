@@ -1,37 +1,39 @@
 // src\components\Profile\profile.module.scss
+@use '../../styles/variables' as *;
+
 .profile {
-  padding: 140px 0 60px;
+  padding: $spacing-18 0 $spacing-16;
   min-height: 100vh;
-  background-color: #0F172A;
+  background-color: $color-bg-primary;
 }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 $spacing-9;
 }
 
 .title {
-  font-size: 28px;
-  margin-bottom: 32px;
+  font-size: $font-size-6xl;
+  margin-bottom: $spacing-12;
   text-align: center;
-  color: #F8FAFC;
-  font-weight: 700;
+  color: $color-text-primary;
+  font-weight: $font-weight-bold;
 }
 
 .message {
-  padding: 14px 20px;
-  margin-bottom: 24px;
-  border-radius: 10px;
-  background-color: rgba(16, 185, 129, 0.15);
-  color: #34D399;
+  padding: $spacing-6 $spacing-8;
+  margin-bottom: $spacing-9;
+  border-radius: $radius-xl;
+  background-color: $color-success-bg;
+  color: $color-success-light;
   text-align: center;
-  font-weight: 500;
+  font-weight: $font-weight-medium;
   border: 1px solid rgba(16, 185, 129, 0.3);
-  
+
   &.error {
-    background-color: rgba(239, 68, 68, 0.15);
-    color: #F87171;
+    background-color: $color-error-bg;
+    color: $color-error-light;
     border-color: rgba(239, 68, 68, 0.3);
   }
 }
@@ -39,66 +41,66 @@
 .profileLayout {
   display: grid;
   grid-template-columns: 280px 1fr;
-  gap: 32px;
-  
+  gap: $spacing-12;
+
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
   }
 }
 
 .sidebar {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 20px;
+  background: $color-bg-secondary;
+  border: 1px solid $color-border;
+  border-radius: $radius-3xl;
+  padding: $spacing-8;
   height: fit-content;
-  top: 140px;
+  top: $spacing-18;
 }
 
 .nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: $spacing-1;
 }
 
 .navButton {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: $spacing-5;
+  padding: $spacing-5 $spacing-7;
   border: none;
   background: transparent;
-  border-radius: 10px;
-  font-size: 15px;
-  color: #94A3B8;
+  border-radius: $radius-xl;
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all $transition-fast;
   text-align: left;
-  font-weight: 500;
-  
+  font-weight: $font-weight-medium;
+
   &:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: #F8FAFC;
+    background-color: $color-bg-hover;
+    color: $color-text-primary;
   }
-  
+
   &.active {
-    background-color: rgba(37, 99, 235, 0.15); // Прозрачный фирменный синий
-    color: #60A5FA; // Светло-синий текст
-    font-weight: 600;
+    background-color: $color-primary-bg;
+    color: $color-primary-light;
+    font-weight: $font-weight-semibold;
   }
-  
+
   &.logoutButton {
-    margin-top: 16px;
-    color: #F87171;
-    
+    margin-top: $spacing-7;
+    color: $color-error-light;
+
     &:hover {
       background-color: rgba(239, 68, 68, 0.1);
     }
   }
-  
+
   &.deleteButton {
-    color: #F87171;
-    
+    color: $color-error-light;
+
     &:hover {
       background-color: rgba(239, 68, 68, 0.1);
     }
@@ -106,22 +108,22 @@
 }
 
 .navIcon {
-  font-size: 18px;
+  font-size: $font-size-2xl;
   width: 24px;
   text-align: center;
 }
 
 .navDivider {
   height: 1px;
-  background: #334155;
-  margin: 16px 0;
+  background: $color-border;
+  margin: $spacing-7 0;
 }
 
 .content {
-  background: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 32px;
+  background: $color-bg-secondary;
+  border: 1px solid $color-border;
+  border-radius: $radius-3xl;
+  padding: $spacing-12;
 }
 
 .loading {
@@ -134,34 +136,39 @@
 .spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid #334155;
-  border-top: 3px solid #2563EB; // Фирменный синий
-  border-radius: 50%;
+  border: 3px solid $color-border;
+  border-top: 3px solid $color-primary;
+  border-radius: $radius-full;
   animation: spin 1s linear infinite;
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
-// Profile Info
+
 .profileHeader {
   display: flex;
   align-items: center;
-  gap: 24px;
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #334155;
+  gap: $spacing-9;
+  margin-bottom: $spacing-12;
+  padding-bottom: $spacing-9;
+  border-bottom: 1px solid $color-border;
 }
 
 .avatar {
   width: 80px;
   height: 80px;
-  border-radius: 50%;
+  border-radius: $radius-full;
   overflow: hidden;
-  background: #0F172A;
-  
+  background: $color-bg-primary;
+
   img {
     width: 100%;
     height: 100%;
@@ -172,52 +179,52 @@
 .avatarPlaceholder {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); // Градиент из фирменного синего
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-hover 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: 32px;
-  font-weight: 700;
+  font-size: $font-size-7xl;
+  font-weight: $font-weight-bold;
 }
 
 .profileDetails {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 32px;
+  gap: $spacing-7;
+  margin-bottom: $spacing-12;
 }
 
 .detailItem {
   display: flex;
   justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid #334155;
-  
+  padding: $spacing-5 0;
+  border-bottom: 1px solid $color-border;
+
   &:last-child {
     border-bottom: none;
   }
 }
 
 .detailLabel {
-  color: #94A3B8;
-  font-weight: 500;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
 }
 
 .detailItem span:last-child {
-  color: #F8FAFC;
-  font-weight: 500;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
 }
 
-// Forms
+
 .editForm,
 .cardForm,
 .addressForm {
   .formRow {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    
+    gap: $spacing-8;
+
     @media (max-width: 768px) {
       grid-template-columns: 1fr;
     }
@@ -225,44 +232,44 @@
 }
 
 .formGroup {
-  margin-bottom: 20px;
-  
+  margin-bottom: $spacing-8;
+
   label {
     display: block;
-    margin-bottom: 8px;
-    font-weight: 500;
-    color: #94A3B8;
-    font-size: 14px;
+    margin-bottom: $spacing-3;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    font-size: $font-size-md;
   }
-  
+
   input,
   select,
   textarea {
     width: 100%;
-    padding: 12px 16px;
-    background-color: #0F172A;
-    border: 1px solid #334155;
-    border-radius: 10px;
-    font-size: 15px;
-    color: #F8FAFC;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    
+    padding: $spacing-5 $spacing-7;
+    background-color: $color-bg-primary;
+    border: 1px solid $color-border;
+    border-radius: $radius-xl;
+    font-size: $font-size-lg;
+    color: $color-text-primary;
+    transition: border-color $transition-fast, box-shadow $transition-fast;
+
     &::placeholder {
-      color: #64748B;
+      color: $color-text-tertiary;
     }
-    
+
     &:focus {
       outline: none;
-      border-color: #2563EB;
+      border-color: $color-primary;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
   }
-  
+
   select {
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394A3B8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 12px center;
+    background-position: right $spacing-5 center;
     background-size: 20px;
   }
 }
@@ -270,39 +277,39 @@
 .checkboxLabel {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: $spacing-4;
   cursor: pointer;
   font-weight: normal;
-  color: #F8FAFC;
-  
+  color: $color-text-primary;
+
   input {
     width: 18px;
     height: 18px;
-    accent-color: #2563EB;
+    accent-color: $color-primary;
     cursor: pointer;
   }
 }
 
 .error {
   display: block;
-  margin-top: 6px;
-  color: #F87171;
-  font-size: 13px;
+  margin-top: $spacing-2;
+  color: $color-error-light;
+  font-size: $font-size-base;
 }
 
-// Cards and Addresses
+
 .sectionHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #334155;
-  
+  margin-bottom: $spacing-9;
+  padding-bottom: $spacing-8;
+  border-bottom: 1px solid $color-border;
+
   h2 {
-    font-size: 20px;
+    font-size: $font-size-3xl;
     margin: 0;
-    color: #F8FAFC;
+    color: $color-text-primary;
   }
 }
 
@@ -310,7 +317,7 @@
 .addressesList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: $spacing-7;
 }
 
 .cardItem,
@@ -318,19 +325,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  background: #0F172A;
-  transition: all 0.2s;
-  
+  padding: $spacing-8;
+  border: 1px solid $color-border;
+  border-radius: $radius-2xl;
+  background: $color-bg-primary;
+  transition: all $transition-fast;
+
   &:hover {
-    border-color: #475569;
+    border-color: $color-border-hover;
   }
-  
+
   &.defaultCard,
   &.defaultAddress {
-    border-color: #2563EB;
+    border-color: $color-primary;
     background-color: rgba(37, 99, 235, 0.05);
   }
 }
@@ -341,141 +348,141 @@
 }
 
 .cardBrand {
-  font-weight: 600;
-  color: #F8FAFC;
-  margin-bottom: 4px;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-1;
 }
 
 .cardNumber {
-  font-family: 'Courier New', monospace;
-  font-size: 16px;
-  color: #94A3B8;
-  margin-bottom: 4px;
+  font-family: $font-family-mono;
+  font-size: $font-size-xl;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-1;
   letter-spacing: 1px;
 }
 
 .cardExpiry {
-  color: #64748B;
-  font-size: 13px;
+  color: $color-text-tertiary;
+  font-size: $font-size-base;
 }
 
 .addressHeader {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
-  
+  gap: $spacing-5;
+  margin-bottom: $spacing-3;
+
   h3 {
     margin: 0;
-    font-size: 16px;
-    color: #F8FAFC;
+    font-size: $font-size-xl;
+    color: $color-text-primary;
   }
 }
 
 .addressInfo p {
-  margin: 4px 0;
-  color: #94A3B8;
-  font-size: 14px;
-  
+  margin: $spacing-1 0;
+  color: $color-text-secondary;
+  font-size: $font-size-md;
+
   strong {
-    color: #F8FAFC;
+    color: $color-text-primary;
   }
 }
 
 .defaultBadge {
-  padding: 4px 10px;
-  background-color: rgba(16, 185, 129, 0.15);
-  color: #34D399;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
+  padding: $spacing-1 $spacing-4;
+  background-color: $color-success-bg;
+  color: $color-success-light;
+  border-radius: $radius-4xl;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
   border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .cardActions,
 .addressActions {
   display: flex;
-  gap: 8px;
-  
+  gap: $spacing-3;
+
   @media (max-width: 768px) {
     flex-direction: column;
     width: 100%;
-    margin-top: 16px;
+    margin-top: $spacing-7;
   }
 }
 
 .emptyMessage {
   text-align: center;
-  padding: 40px;
-  color: #94A3B8;
-  font-size: 15px;
-  background: #0F172A;
-  border-radius: 12px;
-  border: 1px dashed #334155;
+  padding: $spacing-13;
+  color: $color-text-secondary;
+  font-size: $font-size-lg;
+  background: $color-bg-primary;
+  border-radius: $radius-2xl;
+  border: 1px dashed $color-border;
 }
 
-// Order History
+
 .orderHistory {
   h2 {
-    margin-bottom: 24px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #334155;
-    color: #F8FAFC;
-    font-size: 20px;
+    margin-bottom: $spacing-9;
+    padding-bottom: $spacing-8;
+    border-bottom: 1px solid $color-border;
+    color: $color-text-primary;
+    font-size: $font-size-3xl;
   }
 }
 
 .emptyOrders {
   text-align: center;
-  padding: 60px 20px;
-  
+  padding: $spacing-16 $spacing-8;
+
   p {
-    font-size: 16px;
-    color: #94A3B8;
-    margin-bottom: 24px;
+    font-size: $font-size-xl;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-9;
   }
 }
 
 .ordersList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: $spacing-7;
 }
 
 .orderItem {
-  padding: 24px;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  background: #0F172A;
+  padding: $spacing-9;
+  border: 1px solid $color-border;
+  border-radius: $radius-2xl;
+  background: $color-bg-primary;
 }
 
 .orderHeader {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 20px;
-  
+  margin-bottom: $spacing-8;
+
   h3 {
     margin: 0;
-    font-size: 16px;
-    color: #F8FAFC;
+    font-size: $font-size-xl;
+    color: $color-text-primary;
   }
-  
+
   @media (max-width: 768px) {
     flex-direction: column;
-    gap: 12px;
+    gap: $spacing-5;
   }
 }
 
 .orderDate {
-  color: #94A3B8;
-  font-size: 13px;
-  margin-top: 4px;
+  color: $color-text-secondary;
+  font-size: $font-size-base;
+  margin-top: $spacing-1;
 }
 
 .orderTotal {
   text-align: right;
-  
+
   @media (max-width: 768px) {
     text-align: left;
   }
@@ -483,60 +490,60 @@
 
 .totalLabel {
   display: block;
-  color: #94A3B8;
-  font-size: 13px;
+  color: $color-text-secondary;
+  font-size: $font-size-base;
 }
 
 .totalAmount {
-  font-size: 20px;
-  font-weight: 700;
-  color: #F59E0B; // Янтарный акцент
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  color: $color-accent;
 }
 
 .orderDetails {
-  margin-bottom: 20px;
+  margin-bottom: $spacing-8;
 }
 
 .orderStatus {
   display: inline-block;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 16px;
-  
+  padding: $spacing-2 $spacing-6;
+  border-radius: $radius-4xl;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-7;
+
   &.statusPending {
-    background-color: rgba(245, 158, 11, 0.15);
-    color: #F59E0B;
+    background-color: $color-accent-bg;
+    color: $color-accent;
   }
-  
+
   &.statusProcessing {
     background-color: rgba(59, 130, 246, 0.15);
     color: #60A5FA;
   }
-  
+
   &.statusShipped {
-    background-color: rgba(139, 92, 246, 0.15);
-    color: #A78BFA;
+    background-color: $color-purple-bg;
+    color: $color-purple-light;
   }
-  
+
   &.statusDelivered {
-    background-color: rgba(16, 185, 129, 0.15);
-    color: #34D399;
+    background-color: $color-success-bg;
+    color: $color-success-light;
   }
-  
+
   &.statusCancelled {
-    background-color: rgba(239, 68, 68, 0.15);
-    color: #F87171;
+    background-color: $color-error-bg;
+    color: $color-error-light;
   }
 }
 
 .orderItems {
   h4 {
-    margin-bottom: 12px;
-    font-size: 14px;
-    color: #94A3B8;
-    font-weight: 600;
+    margin-bottom: $spacing-5;
+    font-size: $font-size-md;
+    color: $color-text-secondary;
+    font-weight: $font-weight-semibold;
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
@@ -545,11 +552,11 @@
 .orderItemRow {
   display: flex;
   justify-content: space-between;
-  padding: 8px 0;
-  border-bottom: 1px solid #334155;
-  color: #F8FAFC;
-  font-size: 14px;
-  
+  padding: $spacing-3 0;
+  border-bottom: 1px solid $color-border;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+
   &:last-child {
     border-bottom: none;
   }
@@ -557,36 +564,36 @@
 
 .orderActions {
   display: flex;
-  gap: 12px;
+  gap: $spacing-5;
 }
 
-// User Preferences
+
 .userPreferences {
   h2 {
-    margin-bottom: 24px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #334155;
-    color: #F8FAFC;
-    font-size: 20px;
+    margin-bottom: $spacing-9;
+    padding-bottom: $spacing-8;
+    border-bottom: 1px solid $color-border;
+    color: $color-text-primary;
+    font-size: $font-size-3xl;
   }
 }
 
 .preferencesSection {
-  margin-bottom: 32px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid #334155;
-  
+  margin-bottom: $spacing-12;
+  padding-bottom: $spacing-12;
+  border-bottom: 1px solid $color-border;
+
   &:last-child {
     border-bottom: none;
     margin-bottom: 0;
     padding-bottom: 0;
   }
-  
+
   h3 {
-    font-size: 16px;
-    margin-bottom: 20px;
-    color: #F8FAFC;
-    font-weight: 600;
+    font-size: $font-size-xl;
+    margin-bottom: $spacing-8;
+    color: $color-text-primary;
+    font-weight: $font-weight-semibold;
   }
 }
 
@@ -594,38 +601,38 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 0;
-  
+  padding: $spacing-7 0;
+
   h4 {
-    margin: 0 0 4px 0;
-    font-size: 15px;
-    color: #F8FAFC;
+    margin: 0 0 $spacing-1 0;
+    font-size: $font-size-lg;
+    color: $color-text-primary;
   }
-  
+
   p {
     margin: 0;
-    color: #94A3B8;
-    font-size: 13px;
+    color: $color-text-secondary;
+    font-size: $font-size-base;
   }
 }
 
-// Switch Toggle
+
 .switch {
   position: relative;
   display: inline-block;
   width: 48px;
   height: 26px;
-  
+
   input {
     opacity: 0;
     width: 0;
     height: 0;
-    
-    &:checked + .slider {
-      background-color: #2563EB; // Фирменный синий
+
+    &:checked+.slider {
+      background-color: $color-primary;
     }
-    
-    &:checked + .slider:before {
+
+    &:checked+.slider:before {
       transform: translateX(22px);
     }
   }
@@ -638,10 +645,10 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #334155;
+  background-color: $color-border;
   transition: .3s;
   border-radius: 34px;
-  
+
   &:before {
     position: absolute;
     content: "";
@@ -651,14 +658,14 @@
     bottom: 3px;
     background-color: white;
     transition: .3s;
-    border-radius: 50%;
+    border-radius: $radius-full;
   }
 }
 
 .themeSelector {
   display: flex;
-  gap: 16px;
-  
+  gap: $spacing-7;
+
   @media (max-width: 640px) {
     flex-direction: column;
   }
@@ -666,133 +673,147 @@
 
 .themeOption {
   flex: 1;
-  padding: 20px;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  background: #0F172A;
+  padding: $spacing-8;
+  border: 1px solid $color-border;
+  border-radius: $radius-2xl;
+  background: $color-bg-primary;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all $transition-fast;
   text-align: center;
-  color: #94A3B8;
-  
+  color: $color-text-secondary;
+
   &:hover {
-    border-color: #475569;
-    color: #F8FAFC;
+    border-color: $color-border-hover;
+    color: $color-text-primary;
   }
-  
+
   &.active {
-    border-color: #2563EB;
+    border-color: $color-primary;
     background-color: rgba(37, 99, 235, 0.1);
-    color: #60A5FA;
+    color: $color-primary-light;
   }
 }
 
 .themeIcon {
-  font-size: 28px;
-  margin-bottom: 12px;
+  font-size: $font-size-6xl;
+  margin-bottom: $spacing-5;
 }
 
-// Buttons
+
 .btn {
-  padding: 10px 20px;
-  border-radius: 8px;
+  padding: $spacing-4 $spacing-8;
+  border-radius: $radius-lg;
   cursor: pointer;
-  font-weight: 600;
-  font-size: 14px;
-  transition: all 0.2s;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-md;
+  transition: all $transition-fast;
   border: none;
-  
+
   &:hover {
     transform: translateY(-1px);
   }
-  
+
   &:active {
     transform: translateY(0);
   }
 }
 
 .addBtn {
-  background-color: rgba(37, 99, 235, 0.15);
-  color: #60A5FA;
-  border: 1px solid rgba(37, 99, 235, 0.3);
-  
+  background-color: $color-primary-bg;
+  color: $color-primary-light;
+  border: 1px solid $color-primary-border;
+
   &:hover {
     background-color: rgba(37, 99, 235, 0.25);
   }
 }
 
 .saveBtn {
-  background-color: #2563EB;
+  background-color: $color-primary;
   color: white;
-  
-  &:hover { background-color: #1D4ED8; }
+
+  &:hover {
+    background-color: $color-primary-hover;
+  }
 }
 
 .cancelBtn {
   background-color: transparent;
-  color: #94A3B8;
-  border: 1px solid #334155;
-  
-  &:hover { 
-    background-color: rgba(255, 255, 255, 0.05);
-    color: #F8FAFC;
+  color: $color-text-secondary;
+  border: 1px solid $color-border;
+
+  &:hover {
+    background-color: $color-bg-hover;
+    color: $color-text-primary;
   }
 }
 
 .editBtn {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #F8FAFC;
-  border: 1px solid #334155;
-  
-  &:hover { background-color: rgba(255, 255, 255, 0.1); }
+  background-color: $color-bg-hover;
+  color: $color-text-primary;
+  border: 1px solid $color-border;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
 }
 
 .setDefaultBtn {
-  background-color: rgba(139, 92, 246, 0.15);
-  color: #A78BFA;
+  background-color: $color-purple-bg;
+  color: $color-purple-light;
   border: 1px solid rgba(139, 92, 246, 0.3);
-  
-  &:hover { background-color: rgba(139, 92, 246, 0.25); }
+
+  &:hover {
+    background-color: rgba(139, 92, 246, 0.25);
+  }
 }
 
 .deleteBtn {
-  background-color: rgba(239, 68, 68, 0.15);
-  color: #F87171;
+  background-color: $color-error-bg;
+  color: $color-error-light;
   border: 1px solid rgba(239, 68, 68, 0.3);
-  
-  &:hover { background-color: rgba(239, 68, 68, 0.25); }
+
+  &:hover {
+    background-color: rgba(239, 68, 68, 0.25);
+  }
 }
 
 .shopBtn {
-  background-color: #2563EB;
+  background-color: $color-primary;
   color: white;
-  padding: 14px 32px;
-  font-size: 16px;
-  
-  &:hover { background-color: #1D4ED8; }
+  padding: $spacing-6 $spacing-12;
+  font-size: $font-size-xl;
+
+  &:hover {
+    background-color: $color-primary-hover;
+  }
 }
 
 .detailsBtn {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #F8FAFC;
-  border: 1px solid #334155;
-  
-  &:hover { background-color: rgba(255, 255, 255, 0.1); }
+  background-color: $color-bg-hover;
+  color: $color-text-primary;
+  border: 1px solid $color-border;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
 }
 
 .repeatBtn {
-  background-color: rgba(16, 185, 129, 0.15);
-  color: #34D399;
+  background-color: $color-success-bg;
+  color: $color-success-light;
   border: 1px solid rgba(16, 185, 129, 0.3);
-  
-  &:hover { background-color: rgba(16, 185, 129, 0.25); }
+
+  &:hover {
+    background-color: rgba(16, 185, 129, 0.25);
+  }
 }
 
 .formActions {
   display: flex;
-  gap: 16px;
-  margin-top: 32px;
-  
+  gap: $spacing-7;
+  margin-top: $spacing-12;
+
   @media (max-width: 768px) {
     flex-direction: column;
   }
@@ -800,32 +821,31 @@
 
 .actions {
   display: flex;
-  gap: 16px;
+  gap: $spacing-7;
 }
 
 .mobileMenuToggle {
-  display: none; /* Скрыто на десктопе */
+  display: none;
 }
 
 .mobileLinks {
-  display: none; /* Скрыто на десктопе */
+  display: none;
 }
 
 .sidebarOverlay {
-  display: none; /* Скрыто на десктопе */
+  display: none;
 }
 
 .closeMenuBtn {
-  display: none; /* Скрыто на десктопе */
+  display: none;
 }
 
 @media (max-width: 800px) {
   .profileLayout {
-    grid-template-columns: 1fr; /* Контент занимает всю ширину */
+    grid-template-columns: 1fr;
     gap: 0;
   }
 
-  /* Превращаем сайдбар в выезжающее меню */
   .sidebar {
     position: fixed;
     top: 0;
@@ -833,19 +853,17 @@
     height: 100vh;
     width: 280px;
     z-index: 100;
-    transform: translateX(-100%); /* Скрыт за левым краем */
-    transition: transform 0.3s ease-in-out;
+    transform: translateX(-100%);
+    transition: transform $transition-base ease-in-out;
     overflow-y: auto;
     border-radius: 0;
-    border-right: 1px solid #334155;
+    border-right: 1px solid $color-border;
   }
 
-  /* Класс для показа меню */
   .sidebarOpen {
     transform: translateX(0);
   }
 
-  /* Затемнение фона при открытом меню */
   .sidebarOverlay {
     display: block;
     position: fixed;
@@ -858,95 +876,92 @@
     backdrop-filter: blur(2px);
   }
 
-  /* Кнопка закрытия меню внутри сайдбара */
   .closeMenuBtn {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     width: 100%;
-    padding: 16px 20px;
+    padding: $spacing-7 $spacing-8;
     background: transparent;
     border: none;
-    border-bottom: 1px solid #334155;
-    color: #F87171;
-    font-weight: 600;
-    font-size: 15px;
+    border-bottom: 1px solid $color-border;
+    color: $color-error-light;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-lg;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background $transition-fast;
 
     &:hover {
       background: rgba(239, 68, 68, 0.1);
     }
   }
 
-  /* Кнопка открытия меню внутри блока контента */
   .mobileMenuToggle {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: $spacing-4;
     width: 100%;
-    margin-bottom: 20px;
-    padding: 12px 16px;
-    background: rgba(37, 99, 235, 0.15);
-    border: 1px solid rgba(37, 99, 235, 0.3);
-    border-radius: 10px;
-    color: #60A5FA;
-    font-weight: 600;
-    font-size: 15px;
+    margin-bottom: $spacing-8;
+    padding: $spacing-5 $spacing-7;
+    background: $color-primary-bg;
+    border: 1px solid $color-primary-border;
+    border-radius: $radius-xl;
+    color: $color-primary-light;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-lg;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all $transition-fast;
 
     &:hover {
       background: rgba(37, 99, 235, 0.25);
     }
   }
 
-  /* Быстрые ссылки под кнопкой меню */
   .mobileLinks {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 24px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid #334155;
+    gap: $spacing-5;
+    margin-bottom: $spacing-9;
+    padding-bottom: $spacing-9;
+    border-bottom: 1px solid $color-border;
   }
 
   .mobileLink {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid #334155;
-    border-radius: 10px;
-    font-size: 14px;
-    color: #94A3B8;
+    gap: $spacing-3;
+    padding: $spacing-4 $spacing-7;
+    background: $color-bg-hover;
+    border: 1px solid $color-border;
+    border-radius: $radius-xl;
+    font-size: $font-size-md;
+    color: $color-text-secondary;
     text-decoration: none;
-    font-weight: 500;
-    transition: all 0.2s;
+    font-weight: $font-weight-medium;
+    transition: all $transition-fast;
     flex: 1;
     justify-content: center;
 
     &:hover {
       background-color: rgba(255, 255, 255, 0.1);
-      color: #F8FAFC;
-      border-color: #475569;
+      color: $color-text-primary;
+      border-color: $color-border-hover;
     }
   }
 
   .content {
-    padding: 24px 20px;
+    padding: $spacing-8 $spacing-7;
   }
 }
 
 @media (max-width: 950px) {
   .profile {
-    padding-top: 215px;
+    padding-top: $spacing-21;
   }
 }
 
 @media (max-width: 350px) {
   .profile {
-    padding-top: 265px;
+    padding-top: $spacing-22;
   }
 }

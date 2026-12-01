@@ -1,14 +1,16 @@
 // src\app\product\[id]\loading.module.scss
-.skeletonText, 
-.skeletonImage, 
-.skeletonTitle, 
-.skeletonMeta, 
-.skeletonDescription, 
+@use '../../../styles/variables' as *;
+
+.skeletonText,
+.skeletonImage,
+.skeletonTitle,
+.skeletonMeta,
+.skeletonDescription,
 .skeletonPrice {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $color-skeleton-1 25%, $color-skeleton-2 50%, $color-skeleton-1 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 4px;
+  border-radius: $radius-sm;
 }
 
 .skeletonImage {
@@ -19,31 +21,32 @@
 .skeletonTitle {
   height: 40px;
   width: 70%;
-  margin-bottom: 20px;
+  margin-bottom: $spacing-8;
 }
 
 .skeletonMeta {
   height: 20px;
   width: 50%;
-  margin-bottom: 30px;
+  margin-bottom: $spacing-11;
 }
 
 .skeletonDescription {
-  height: 16px;
+  height: $font-size-xl;
   width: 100%;
-  margin-bottom: 10px;
+  margin-bottom: $spacing-4;
 }
 
 .skeletonPrice {
   height: 40px;
   width: 120px;
-  margin: 30px 0;
+  margin: $spacing-11 0;
 }
 
 @keyframes shimmer {
   0% {
     background-position: 200% 0;
   }
+
   100% {
     background-position: -200% 0;
   }

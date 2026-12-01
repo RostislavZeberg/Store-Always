@@ -1,89 +1,91 @@
 // src\components\OrderSuccess\order-success.module.scss
+@use '../../styles/variables' as *;
+
 .container {
-  padding-top: 140px;
-  padding-bottom: 60px;
+  padding-top: $spacing-18;
+  padding-bottom: $spacing-16;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 140px);
+  min-height: calc(100vh - #{$spacing-18});
 }
 
 .content {
   text-align: center;
-  background: #1E293B;
-  border: 1px solid #334155;
-  padding: 48px;
-  border-radius: 20px;
+  background: $color-bg-secondary;
+  border: 1px solid $color-border;
+  padding: $spacing-15;
+  border-radius: $radius-4xl;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   max-width: 600px;
   width: 100%;
 }
 
 .icon {
-  font-size: 64px;
-  color: #10B981;
-  margin-bottom: 24px;
+  font-size: $font-size-9xl;
+  color: $color-success;
+  margin-bottom: $spacing-9;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100px;
   height: 100px;
   background: rgba(16, 185, 129, 0.1);
-  border-radius: 50%;
+  border-radius: $radius-full;
 }
 
 .title {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 16px;
-  color: #F8FAFC;
+  font-size: $font-size-6xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-7;
+  color: $color-text-primary;
 }
 
 .message {
-  font-size: 16px;
-  color: #94A3B8;
-  margin-bottom: 32px;
+  font-size: $font-size-xl;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-12;
   line-height: 1.6;
 
   strong {
-    color: #F59E0B;
+    color: $color-accent;
   }
 }
 
 .actions {
   display: flex;
-  gap: 16px;
+  gap: $spacing-7;
   justify-content: center;
   flex-wrap: wrap;
 }
 
 .continueShopping,
 .viewOrders {
-  padding: 14px 28px;
-  border-radius: 10px;
+  padding: $spacing-6 $spacing-10;
+  border-radius: $radius-xl;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 16px;
-  transition: all 0.2s;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-xl;
+  transition: all $transition-fast;
 }
 
 .continueShopping {
-  background-color: #2563EB;
+  background-color: $color-primary;
   color: white;
 
   &:hover {
-    background-color: #1D4ED8;
+    background-color: $color-primary-hover;
   }
 }
 
 .viewOrders {
   background-color: transparent;
-  color: #94A3B8;
-  border: 1px solid #334155;
+  color: $color-text-secondary;
+  border: 1px solid $color-border;
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: #F8FAFC;
-    border-color: #475569;
+    background-color: $color-bg-hover;
+    color: $color-text-primary;
+    border-color: $color-border-hover;
   }
 }

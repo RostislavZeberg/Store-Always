@@ -1,40 +1,41 @@
 // src/components/Header/header.module.scss
+@use '../../styles/variables' as *;
 @use '../../styles/mixins';
 
 .header {
   position: fixed;
   width: 100%;
-  padding-bottom: 16px;
-  padding-top: 8px;
+  padding-bottom: $spacing-7;
+  padding-top: $spacing-3;
   height: 120px;
-  background-color: #1E293B;
-  border-bottom: 1px solid #334155;
+  background-color: $color-bg-secondary;
+  border-bottom: 1px solid $color-border;
   z-index: 15;
 
   .top {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 18px;
+    margin-bottom: $spacing-8;
 
     &__item {
       position: relative;
-      color: #94A3B8;
+      color: $color-text-secondary;
       background-color: transparent;
       min-height: 20px;
-      font-size: 14px;
+      font-size: $font-size-md;
       line-height: 20px;
       text-decoration: none;
-      transition: color 0.3s;
+      transition: color $transition-base;
 
       &:hover {
-        color: #F8FAFC;
+        color: $color-text-primary;
       }
     }
 
     .cityContainer {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: $spacing-3;
     }
 
     .detectButton,
@@ -42,12 +43,12 @@
       background: none;
       border: none;
       cursor: pointer;
-      font-size: 14px;
-      color: #94A3B8;
-      transition: color 0.2s;
+      font-size: $font-size-md;
+      color: $color-text-secondary;
+      transition: color $transition-fast;
 
       &:hover {
-        color: #F59E0B;
+        color: $color-accent;
       }
     }
 
@@ -61,7 +62,7 @@
       display: inline-block;
       overflow: hidden;
       cursor: pointer;
-      color: #F8FAFC;
+      color: $color-text-primary;
 
       &::before {
         content: "";
@@ -72,8 +73,8 @@
         mask-repeat: no-repeat;
         mask-image: url(/icon_city.svg);
         opacity: 0.6;
-        background-color: #94A3B8;
-        transition: opacity 0.3s, background-color 0.3s;
+        background-color: $color-text-secondary;
+        transition: opacity $transition-base, background-color $transition-base;
         display: block;
         position: absolute;
         top: 2px;
@@ -81,21 +82,21 @@
       }
 
       &:hover {
-        color: #F59E0B;
+        color: $color-accent;
 
         &::before {
           opacity: 1;
-          background-color: #F59E0B;
+          background-color: $color-accent;
         }
       }
     }
 
     .country {
       position: relative;
-      border-radius: 8px;
-      padding: 4px 8px;
+      border-radius: $radius-lg;
+      padding: $spacing-1 $spacing-3;
       background-color: rgba(255, 255, 255, 0.05);
-      transition: background-color 0.2s;
+      transition: background-color $transition-fast;
 
       &:hover {
         background-color: rgba(255, 255, 255, 0.1);
@@ -105,7 +106,7 @@
         display: flex;
         align-items: center;
         gap: 7px;
-        color: #F8FAFC;
+        color: $color-text-primary;
         cursor: pointer;
 
         &__icon {
@@ -119,24 +120,24 @@
         position: absolute;
         top: 100%;
         right: 0;
-        margin-top: 8px;
+        margin-top: $spacing-3;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: $spacing-1;
         width: fit-content;
         min-width: max-content;
-        padding: 12px;
-        background: #1E293B;
-        border: 1px solid #334155;
-        border-radius: 8px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        padding: $spacing-5;
+        background: $color-bg-secondary;
+        border: 1px solid $color-border;
+        border-radius: $radius-lg;
+        box-shadow: $shadow-md;
         z-index: 30;
 
         &__title {
-          font-size: 13px;
-          font-weight: 600;
-          color: #64748B;
-          padding: 0 8px 8px;
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          color: $color-text-tertiary;
+          padding: 0 $spacing-3 $spacing-3;
           text-transform: uppercase;
           letter-spacing: 0.05em;
         }
@@ -146,17 +147,17 @@
           flex-wrap: nowrap;
           justify-content: space-between;
           align-items: center;
-          gap: 16px;
-          border-radius: 6px;
-          padding: 8px 12px;
+          gap: $spacing-7;
+          border-radius: $radius-md;
+          padding: $spacing-3 $spacing-5;
           cursor: pointer;
-          transition: background-color 0.2s;
+          transition: background-color $transition-fast;
 
           &__block {
             display: flex;
             flex-wrap: nowrap;
             align-items: center;
-            gap: 10px;
+            gap: $spacing-4;
           }
 
           &__icon {
@@ -166,32 +167,32 @@
           }
 
           &__code {
-            color: #94A3B8;
-            font-size: 14px;
+            color: $color-text-secondary;
+            font-size: $font-size-md;
             flex-shrink: 0;
           }
 
           &__name {
             white-space: nowrap;
-            color: #F8FAFC;
-            font-size: 15px;
+            color: $color-text-primary;
+            font-size: $font-size-lg;
             line-height: 22px;
           }
 
           &__mark {
-            border-bottom: 2.5px solid #F59E0B;
-            border-left: 2.5px solid #F59E0B;
+            border-bottom: 2.5px solid $color-accent;
+            border-left: 2.5px solid $color-accent;
             width: 10px;
             height: 5px;
             display: block;
             transform: rotate(-45deg);
-            margin-top: 4px;
+            margin-top: $spacing-1;
             flex-shrink: 0;
           }
 
           &__active,
           &:hover {
-            background-color: rgba(37, 99, 235, 0.15);
+            background-color: $color-primary-bg;
           }
         }
       }
@@ -202,7 +203,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: $spacing-7;
     width: 100%;
 
     .header__logo {
@@ -219,13 +220,13 @@
       gap: 5px;
       width: 44px;
       height: 44px;
-      padding: 8px;
+      padding: $spacing-3;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
+      border-radius: $radius-xl;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.3s;
+      transition: background-color $transition-base;
 
       &:hover {
         background: rgba(255, 255, 255, 0.1);
@@ -235,9 +236,9 @@
         display: block;
         width: 22px;
         height: 2px;
-        background: #F8FAFC;
+        background: $color-text-primary;
         border-radius: 2px;
-        transition: transform 0.3s ease, opacity 0.3s ease;
+        transition: transform $transition-base ease, opacity $transition-base ease;
       }
 
       &.isClose {
@@ -262,28 +263,28 @@
 
       &__input {
         appearance: none;
-        caret-color: #F59E0B;
+        caret-color: $color-accent;
         text-overflow: ellipsis;
         white-space: nowrap;
-        background: #0F172A;
-        border: 1px solid #334155;
+        background: $color-bg-primary;
+        border: 1px solid $color-border;
         outline: none;
-        border-radius: 12px;
+        border-radius: $radius-2xl;
         width: 100%;
         margin: 0;
-        padding: 16px 100px 16px 20px;
-        font-size: 16px;
+        padding: $spacing-7 100px $spacing-7 $spacing-8;
+        font-size: $font-size-xl;
         line-height: 22px;
         overflow: hidden;
-        color: #F8FAFC;
-        transition: border-color 0.2s, box-shadow 0.2s;
+        color: $color-text-primary;
+        transition: border-color $transition-fast, box-shadow $transition-fast;
 
         &::placeholder {
-          color: #64748B;
+          color: $color-text-tertiary;
         }
 
         &:focus {
-          border-color: #2563EB;
+          border-color: $color-primary;
           box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
         }
       }
@@ -294,41 +295,41 @@
         right: 40px;
         width: 24px;
         height: 24px;
-        color: #64748B;
-        transition: color 0.2s;
+        color: $color-text-tertiary;
+        transition: color $transition-fast;
       }
 
       &__icon {
-        right: 16px;
+        right: $spacing-7;
         pointer-events: none;
       }
     }
 
     .search:hover .search__icon,
     .search__input:focus+.search__icon {
-      color: #F59E0B;
+      color: $color-accent;
     }
 
     .nav {
       display: flex;
-      gap: 24px;
+      gap: $spacing-9;
       flex-shrink: 0;
 
       .link {
-        color: #94A3B8;
+        color: $color-text-secondary;
         cursor: pointer;
-        font-size: 14px;
-        font-weight: 500;
+        font-size: $font-size-md;
+        font-weight: $font-weight-medium;
         line-height: 1;
         text-decoration: none;
-        transition: color 0.2s;
+        transition: color $transition-fast;
         display: inline-flex;
         flex-direction: column;
         align-items: center;
-        gap: 6px;
+        gap: $spacing-2;
 
         &:hover {
-          color: #F8FAFC;
+          color: $color-text-primary;
         }
 
         &__icon {
@@ -338,7 +339,7 @@
           height: 24px;
           display: block;
           position: relative;
-          transition: transform 0.2s;
+          transition: transform $transition-fast;
 
           &:before {
             content: "";
@@ -348,20 +349,20 @@
             position: absolute;
             top: 0;
             left: 0;
-            transition: background-color 0.2s;
+            transition: background-color $transition-fast;
           }
 
           .count-products {
             text-transform: uppercase;
-            color: #0F172A;
+            color: $color-bg-primary;
             text-align: center;
-            background: #F59E0B;
-            border-radius: 999px;
+            background: $color-accent;
+            border-radius: $radius-pill;
             min-width: 18px;
             height: 18px;
-            padding: 2px 4px;
-            font-size: 11px;
-            font-weight: 700;
+            padding: 2px $spacing-1;
+            font-size: $font-size-xs;
+            font-weight: $font-weight-bold;
             line-height: 1;
             display: inline-flex;
             align-items: center;
@@ -369,13 +370,13 @@
             position: absolute;
             top: -6px;
             right: -8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            box-shadow: $shadow-sm;
           }
         }
 
         &:hover &__icon {
           transform: scale(1.1);
-          color: #F59E0B;
+          color: $color-accent;
         }
 
         &__icon--favorites:before {
@@ -408,11 +409,11 @@
 
   @media (max-width: 950px) {
     height: auto;
-    padding-bottom: 12px;
+    padding-bottom: $spacing-5;
 
     .bottom {
       flex-wrap: wrap;
-      gap: 12px;
+      gap: $spacing-5;
 
       .header__logo {
         order: 1;
@@ -440,7 +441,7 @@
   @media (max-width: 700px) {
     .bottom {
       flex-wrap: wrap;
-      gap: 12px;
+      gap: $spacing-5;
 
       .burger {
         display: flex;
@@ -450,14 +451,14 @@
         gap: 5px;
         width: 44px;
         height: 44px;
-        padding: 8px;
+        padding: $spacing-3;
         background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 10px;
+        border-radius: $radius-xl;
         cursor: pointer;
         order: 2;
         margin-left: auto;
-        transition: background-color 0.3s;
+        transition: background-color $transition-base;
 
         &:hover {
           background: rgba(255, 255, 255, 0.1);
@@ -467,9 +468,9 @@
           display: block;
           width: 22px;
           height: 2px;
-          background: #F8FAFC;
+          background: $color-text-primary;
           border-radius: 2px;
-          transition: transform 0.3s ease, opacity 0.3s ease;
+          transition: transform $transition-base ease, opacity $transition-base ease;
         }
 
         &[data-active="true"] {
@@ -499,15 +500,14 @@
         right: 0;
         flex-direction: column;
         align-items: stretch;
-        gap: 4px;
+        gap: $spacing-1;
         min-width: 240px;
-        padding: 12px;
-        background: #1E293B;
-        border: 1px solid #334155;
-        border-radius: 12px;
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        padding: $spacing-5;
+        background: $color-bg-secondary;
+        border: 1px solid $color-border;
+        border-radius: $radius-2xl;
+        box-shadow: $shadow-lg;
         order: 4;
-
         opacity: 0;
         visibility: hidden;
         transform: translateY(-8px);
@@ -523,16 +523,16 @@
         .link {
           flex-direction: row;
           justify-content: flex-start;
-          gap: 12px;
-          padding: 12px;
-          border-radius: 8px;
-          color: #F8FAFC;
-          font-size: 16px;
+          gap: $spacing-5;
+          padding: $spacing-5;
+          border-radius: $radius-lg;
+          color: $color-text-primary;
+          font-size: $font-size-xl;
           line-height: 1;
 
           &:hover {
-            color: #F59E0B;
-            background-color: rgba(245, 158, 11, 0.1);
+            color: $color-accent;
+            background-color: $color-accent-bg;
           }
 
           &__icon {
@@ -540,12 +540,12 @@
             height: 22px;
 
             &:before {
-              background-color: #94A3B8;
+              background-color: $color-text-secondary;
             }
           }
 
           &:hover &__icon:before {
-            background-color: #F59E0B;
+            background-color: $color-accent;
           }
         }
       }

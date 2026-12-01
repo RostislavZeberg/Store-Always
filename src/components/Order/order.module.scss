@@ -1,37 +1,39 @@
 // src\components\Order\order.module.scss
+@use '../../styles/variables' as *;
+
 .order {
-  padding-top: 140px;
-  padding-bottom: 60px;
+  padding-top: $spacing-18;
+  padding-bottom: $spacing-16;
   max-width: 1200px;
   margin: 0 auto;
 
   .title {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 32px;
-    color: #F8FAFC;
+    font-size: $font-size-6xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-12;
+    color: $color-text-primary;
   }
 }
 
 .content {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: $spacing-12;
 
   @media (min-width: 992px) {
     grid-template-columns: 1.5fr 1fr;
   }
 
   .form {
-    background: #1E293B;
-    border: 1px solid #334155;
-    border-radius: 16px;
-    padding: 28px;
+    background: $color-bg-secondary;
+    border: 1px solid $color-border;
+    border-radius: $radius-3xl;
+    padding: $spacing-10;
 
     .formSection {
-      margin-bottom: 32px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid #334155;
+      margin-bottom: $spacing-12;
+      padding-bottom: $spacing-9;
+      border-bottom: 1px solid $color-border;
 
       .textarea {
         resize: vertical;
@@ -46,16 +48,16 @@
       }
 
       .sectionTitle {
-        font-size: 20px;
-        font-weight: 600;
-        margin-bottom: 20px;
-        color: #F8FAFC;
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-semibold;
+        margin-bottom: $spacing-8;
+        color: $color-text-primary;
       }
 
       .formRow {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: $spacing-7;
 
         @media (min-width: 768px) {
           grid-template-columns: 1fr 1fr;
@@ -63,34 +65,34 @@
       }
 
       .formGroup {
-        margin-bottom: 16px;
+        margin-bottom: $spacing-7;
 
         .label {
           display: block;
-          margin-bottom: 8px;
-          font-weight: 500;
-          color: #94A3B8;
-          font-size: 14px;
+          margin-bottom: $spacing-3;
+          font-weight: $font-weight-medium;
+          color: $color-text-secondary;
+          font-size: $font-size-md;
         }
 
         .input,
         .textarea {
           width: 100%;
-          padding: 12px 16px;
-          background-color: #0F172A;
-          border: 1px solid #334155;
-          border-radius: 10px;
-          font-size: 15px;
-          color: #F8FAFC;
-          transition: border-color 0.2s, box-shadow 0.2s;
+          padding: $spacing-5 $spacing-7;
+          background-color: $color-bg-primary;
+          border: 1px solid $color-border;
+          border-radius: $radius-xl;
+          font-size: $font-size-lg;
+          color: $color-text-primary;
+          transition: border-color $transition-fast, box-shadow $transition-fast;
 
           &::placeholder {
-            color: #64748B;
+            color: $color-text-tertiary;
           }
 
           &:focus {
             outline: none;
-            border-color: #2563EB;
+            border-color: $color-primary;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
           }
         }
@@ -99,31 +101,31 @@
       .radioGroup {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: $spacing-5;
 
         .radioLabel {
           display: flex;
           align-items: center;
           cursor: pointer;
-          padding: 12px;
-          border: 1px solid #334155;
-          border-radius: 10px;
-          transition: background-color 0.2s, border-color 0.2s;
+          padding: $spacing-5;
+          border: 1px solid $color-border;
+          border-radius: $radius-xl;
+          transition: background-color $transition-fast, border-color $transition-fast;
 
           &:hover {
             background-color: rgba(255, 255, 255, 0.03);
           }
 
           .radioInput {
-            margin-right: 12px;
-            accent-color: #2563EB;
+            margin-right: $spacing-5;
+            accent-color: $color-primary;
             width: 18px;
             height: 18px;
           }
 
           .radioText {
-            font-size: 15px;
-            color: #F8FAFC;
+            font-size: $font-size-lg;
+            color: $color-text-primary;
           }
         }
       }
@@ -131,23 +133,23 @@
   }
 
   .orderSummary {
-    background: #1E293B;
-    border: 1px solid #334155;
-    border-radius: 16px;
-    padding: 28px;
+    background: $color-bg-secondary;
+    border: 1px solid $color-border;
+    border-radius: $radius-3xl;
+    padding: $spacing-10;
     height: fit-content;
     position: sticky;
-    top: 140px;
+    top: $spacing-18;
 
     .summaryTitle {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 24px;
-      color: #F8FAFC;
+      font-size: $font-size-3xl;
+      font-weight: $font-weight-semibold;
+      margin-bottom: $spacing-9;
+      color: $color-text-primary;
     }
 
     .summaryItems {
-      margin-bottom: 24px;
+      margin-bottom: $spacing-9;
       max-height: 300px;
       overflow-y: auto;
 
@@ -156,43 +158,43 @@
       }
 
       &::-webkit-scrollbar-track {
-        background: #0F172A;
-        border-radius: 3px;
+        background: $color-bg-primary;
+        border-radius: $radius-xs;
       }
 
       &::-webkit-scrollbar-thumb {
-        background: #334155;
-        border-radius: 3px;
+        background: $color-border;
+        border-radius: $radius-xs;
       }
     }
 
     .total {
       display: flex;
       justify-content: space-between;
-      font-size: 20px;
-      font-weight: 700;
-      padding-top: 20px;
-      border-top: 1px solid #334155;
-      margin-bottom: 24px;
-      color: #F59E0B;
+      font-size: $font-size-3xl;
+      font-weight: $font-weight-bold;
+      padding-top: $spacing-8;
+      border-top: 1px solid $color-border;
+      margin-bottom: $spacing-9;
+      color: $color-accent;
     }
   }
 }
 
 .submitButton {
   width: 100%;
-  background-color: #2563EB;
+  background-color: $color-primary;
   color: white;
   border: none;
-  padding: 16px;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: 600;
+  padding: $spacing-7;
+  border-radius: $radius-xl;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s;
+  transition: background-color $transition-fast, transform 0.1s;
 
   &:hover:not(:disabled) {
-    background-color: #1D4ED8;
+    background-color: $color-primary-hover;
   }
 
   &:active:not(:disabled) {
@@ -208,9 +210,9 @@
 .summaryItem {
   display: flex;
   align-items: center;
-  margin-bottom: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #334155;
+  margin-bottom: $spacing-7;
+  padding-bottom: $spacing-7;
+  border-bottom: 1px solid $color-border;
 
   &:last-child {
     margin-bottom: 0;
@@ -224,7 +226,7 @@
   height: 60px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: $radius-lg;
 }
 
 .image {
@@ -237,43 +239,43 @@
 }
 
 .itemTitle {
-  font-size: 15px;
-  font-weight: 500;
-  margin-bottom: 4px;
-  color: #F8FAFC;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  margin-bottom: $spacing-1;
+  color: $color-text-primary;
 }
 
 .itemQuantity {
-  font-size: 13px;
-  color: #94A3B8;
+  font-size: $font-size-base;
+  color: $color-text-secondary;
 }
 
 .itemPrice {
-  font-weight: 600;
-  color: #F8FAFC;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
 }
 
 .backLink {
   display: block;
   text-align: center;
-  color: #94A3B8;
+  color: $color-text-secondary;
   text-decoration: none;
-  font-size: 14px;
-  transition: color 0.2s;
+  font-size: $font-size-md;
+  transition: color $transition-fast;
 
   &:hover {
-    color: #F59E0B;
+    color: $color-accent;
   }
 }
 
 @media (max-width: 950px) {
   .order {
-    padding-top: 205px;
+    padding-top: $spacing-20;
   }
 }
 
 @media (max-width: 350px) {
   .order {
-    padding-top: 265px;
+    padding-top: $spacing-22;
   }
 }

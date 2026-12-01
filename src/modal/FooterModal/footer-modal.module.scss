@@ -1,4 +1,6 @@
 // src\modal\FooterModal\footer-modal.module.scss
+@use '../../styles/variables' as *;
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -8,102 +10,102 @@
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  padding: 20px;
-  animation: fadeIn 0.2s ease-out;
+  padding: $spacing-8;
+  animation: fadeIn $transition-fast ease-out;
 }
 
 .modal {
-  background-color: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 32px;
+  background-color: $color-bg-secondary;
+  border: 1px solid $color-border;
+  border-radius: $radius-3xl;
+  padding: $spacing-12;
   max-width: 600px;
   width: 100%;
   position: relative;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-  animation: slideUp 0.3s ease-out;
+  box-shadow: $shadow-2xl;
+  animation: slideUp $transition-base ease-out;
 
   &__close {
     position: absolute;
-    top: 16px;
-    right: 16px;
+    top: $spacing-7;
+    right: $spacing-7;
     background: transparent;
     border: none;
-    color: #94A3B8;
+    color: $color-text-secondary;
     cursor: pointer;
-    padding: 8px;
-    border-radius: 8px;
-    transition: all 0.2s;
+    padding: $spacing-3;
+    border-radius: $radius-lg;
+    transition: all $transition-fast;
     display: flex;
     align-items: center;
     justify-content: center;
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.05);
-      color: #F8FAFC;
+      background-color: $color-bg-hover;
+      color: $color-text-primary;
     }
   }
 
   &__title {
-    font-size: 24px;
-    font-weight: 700;
-    color: #F8FAFC;
-    margin: 0 0 20px 0;
-    padding-right: 32px;
+    font-size: $font-size-5xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    margin: 0 0 $spacing-8 0;
+    padding-right: $spacing-12;
   }
 
   &__content {
-    color: #CBD5E1;
+    color: $color-text-muted;
     line-height: 1.6;
-    margin-bottom: 28px;
+    margin-bottom: $spacing-10;
   }
 
   &__lead {
-    font-size: 16px;
-    margin-bottom: 16px;
+    font-size: $font-size-xl;
+    margin-bottom: $spacing-7;
 
     strong {
-      color: #F59E0B;
+      color: $color-accent;
     }
   }
 
   &__text {
-    margin-bottom: 16px;
-    font-size: 15px;
+    margin-bottom: $spacing-7;
+    font-size: $font-size-lg;
   }
 
   &__list {
-    margin: 16px 0 20px 20px;
+    margin: $spacing-7 0 $spacing-9 20px;
     padding: 0;
     list-style-type: disc;
 
     li {
-      margin-bottom: 8px;
-      font-size: 15px;
-      color: #94A3B8;
+      margin-bottom: $spacing-3;
+      font-size: $font-size-lg;
+      color: $color-text-secondary;
 
       &::marker {
-        color: #2563EB;
+        color: $color-primary;
       }
     }
   }
 
   &__link {
-    color: #60A5FA;
+    color: $color-primary-light;
     text-decoration: underline;
     text-underline-offset: 3px;
-    transition: color 0.2s;
+    transition: color $transition-fast;
 
     &:hover {
-      color: #F59E0B;
+      color: $color-accent;
     }
   }
 
   &__action {
     width: 100%;
-    padding: 14px;
-    font-size: 16px;
-    border-radius: 10px;
+    padding: $spacing-6;
+    font-size: $font-size-xl;
+    border-radius: $radius-xl;
   }
 }
 
@@ -120,7 +122,7 @@
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.98);
+    transform: translateY($spacing-5) scale(0.98);
   }
 
   to {
@@ -131,10 +133,10 @@
 
 @media (max-width: 640px) {
   .modal {
-    padding: 24px 20px;
+    padding: $spacing-9 $spacing-7;
 
     &__title {
-      font-size: 20px;
+      font-size: $font-size-3xl;
     }
   }
 }

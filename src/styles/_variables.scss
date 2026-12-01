@@ -1,0 +1,140 @@
+// ==========================================
+// ЦВЕТА
+// ==========================================
+// Фоны
+$color-bg-primary: #0F172A;
+$color-bg-secondary: #1E293B;
+$color-bg-tertiary: #334155;
+$color-bg-input: #0F172A;
+$color-bg-light: #f9f9f9;
+$color-bg-hover: rgba(255, 255, 255, 0.05);
+$color-bg-active: rgba(37, 99, 235, 0.15);
+
+// Текст
+$color-text-primary: #F8FAFC;
+$color-text-secondary: #94A3B8;
+$color-text-tertiary: #64748B;
+$color-text-muted: #CBD5E1;
+$color-text-dark: #333333;
+$color-text-dark-secondary: #666666;
+$color-text-dark-muted: #999999;
+
+// Акценты и Основные
+$color-primary: #2563EB;
+$color-primary-hover: #1D4ED8;
+$color-primary-light: #60A5FA;
+$color-primary-bg: rgba(37, 99, 235, 0.15);
+$color-primary-border: rgba(37, 99, 235, 0.3);
+
+$color-accent: #F59E0B;
+$color-accent-hover: #D97706;
+$color-accent-bg: rgba(245, 158, 11, 0.15);
+
+// Статусы
+$color-success: #10B981;
+$color-success-light: #34D399;
+$color-success-bg: rgba(16, 185, 129, 0.15);
+
+$color-error: #EF4444;
+$color-error-light: #F87171;
+$color-error-bg: rgba(239, 68, 68, 0.15);
+$color-error-text: #FCA5A5;
+
+$color-purple: #8B5CF6;
+$color-purple-light: #A78BFA;
+$color-purple-bg: rgba(139, 92, 246, 0.15);
+
+// Границы и Прочее
+$color-border: #334155;
+$color-border-hover: #475569;
+$color-border-light: rgba(255, 255, 255, 0.1);
+$color-white: #FFFFFF;
+$color-black: #000000;
+$color-link: #007bff;
+$color-link-hover: #0056b3;
+$color-skeleton-1: #f0f0f0;
+$color-skeleton-2: #e0e0e0;
+
+// ==========================================
+// ШРИФТЫ
+// ==========================================
+$font-family-primary: 'Inter', Helvetica, sans-serif;
+$font-family-logo: 'Segoe UI', Arial, sans-serif;
+$font-family-mono: 'Courier New', monospace;
+
+// Размеры шрифтов
+$font-size-xs: 11px;
+$font-size-sm: 12px;
+$font-size-base: 13px;
+$font-size-md: 14px;
+$font-size-lg: 15px;
+$font-size-xl: 16px;
+$font-size-2xl: 18px;
+$font-size-3xl: 20px;
+$font-size-4xl: 22px;
+$font-size-5xl: 24px;
+$font-size-6xl: 28px;
+$font-size-7xl: 32px;
+$font-size-8xl: 40px;
+$font-size-9xl: 64px;
+$font-size-10xl: 72px;
+
+// Начертания
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// ==========================================
+// ОТСТУПЫ (Padding, Margin, Gap)
+// ==========================================
+$spacing-1: 4px;
+$spacing-2: 6px;
+$spacing-3: 8px;
+$spacing-4: 10px;
+$spacing-5: 12px;
+$spacing-6: 14px;
+$spacing-7: 16px;
+$spacing-8: 20px;
+$spacing-9: 24px;
+$spacing-10: 28px;
+$spacing-11: 30px;
+$spacing-12: 32px;
+$spacing-13: 40px;
+$spacing-14: 45px;
+$spacing-15: 48px;
+$spacing-16: 60px;
+$spacing-17: 120px;
+$spacing-18: 140px;
+$spacing-19: 195px;
+$spacing-20: 205px;
+$spacing-21: 215px;
+$spacing-22: 265px;
+
+// ==========================================
+// СКРУГЛЕНИЯ (Border Radius)
+// ==========================================
+$radius-xs: 2px;
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+$radius-xl: 10px;
+$radius-2xl: 12px;
+$radius-3xl: 16px;
+$radius-4xl: 20px;
+$radius-full: 50%;
+$radius-pill: 999px;
+
+// ==========================================
+// ТЕНИ И ПЕРЕХОДЫ
+// ==========================================
+$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+$shadow-md: 0 10px 25px rgba(0, 0, 0, 0.5);
+$shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.6);
+$shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.5);
+$shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+
+$transition-fast: 0.2s;
+$transition-base: 0.3s;
+$transition-slow: 0.4s;

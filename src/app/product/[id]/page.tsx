@@ -76,7 +76,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
         <span>&gt;</span>
         <Link href={`/category/${product.category.title}`} className={styles.link}>{product.category.title}</Link>
         <span>&gt;</span>
-        <span className={styles.link}>{product.title}</span>
+        <span className={styles.title}>{product.title}</span>
       </div>
 
       <div className={styles.product}>

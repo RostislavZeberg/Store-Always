@@ -1,9 +1,11 @@
 // src\app\category\[categoryTitle]\page.module.scss
+@use '../../../styles/variables' as *;
+
 .category {
   margin: 0 auto;
-  padding-top: 140px;
-  padding-left: 30px;
-  padding-right: 30px;
+  padding-top: $spacing-18;
+  padding-left: $spacing-11;
+  padding-right: $spacing-11;
   max-width: 1920px;
   width: 100%;
 }
@@ -11,9 +13,9 @@
 .products-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 45px;
+  gap: $spacing-14;
   justify-content: center;
-  padding-bottom: 30px;
+  padding-bottom: $spacing-11;
 }
 
 .backButton {
@@ -22,29 +24,23 @@
   text-decoration: none;
   margin: 0 auto;
   width: fit-content;
-  font-size: 20px;
-  color: #fff;
+  font-size: $font-size-3xl;
+  color: $color-white;
 }
 
 .title {
-  margin-bottom: 30px;
-  font-size: 28px;
-  font-weight: 600;
-  color: #333;
+  margin-bottom: $spacing-11;
+  font-size: $font-size-6xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-dark;
 }
 
-  @media (max-width: 950px) {
-    .category {
-      padding-top: 195px;
-    }
-
-    .products-list {
-      gap: 20px;
-    }
+@media (max-width: 950px) {
+  .category {
+    padding-top: $spacing-19;
   }
 
-  @media (max-width: 650px) {
-    .category {
-      padding-top: 175px;
-    }
+  .products-list {
+    gap: $spacing-8;
   }
+}
