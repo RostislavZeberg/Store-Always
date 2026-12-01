@@ -11,7 +11,6 @@ interface ChatWindowProps {
   setInputValue: (value: string) => void;
   onSend: () => void;
   inputRef: React.RefObject<HTMLInputElement | null>;
-  onClose: () => void;
 }
 
 export const ChatWindow = ({
@@ -22,42 +21,24 @@ export const ChatWindow = ({
   setInputValue,
   onSend,
   inputRef,
-  onClose,
 }: ChatWindowProps) => {
   return (
     <div className={styles.window}>
       <div className={styles.header}>
-        <div className={styles.headerLeft}>
-          <div className={styles.avatar}>🤖</div>
-          <div>
-            <h3>AI-Консультант</h3>
-            <span>Онлайн</span>
-          </div>
+        <div className={styles.avatar}>🤖</div>
+        <div>
+          <h3>AI-Консультант</h3>
+          <span>Онлайн</span>
         </div>
-        <button
-          type="button"
-          className={styles.closeButton}
-          onClick={onClose}
-          aria-label="Закрыть чат"
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-          >
-            <path d="M18 6L6 18M6 6l12 12" />
-          </svg>
-        </button>
       </div>
 
       <div className={styles.messagesList}>
         {messages.map((msg, index) => (
           <div
             key={index}
-            className={`${styles.message} ${msg.role === "user" ? styles.user : styles.assistant}`}
+            className={`${styles.message} ${
+              msg.role === "user" ? styles.user : styles.assistant
+            }`}
           >
             <p>{msg.content}</p>
             {msg.action === "apply_filters" && (
@@ -88,19 +69,19 @@ export const ChatWindow = ({
           onKeyDown={(e) => e.key === "Enter" && onSend()}
           placeholder="Например: красный самокат до 10000..."
           disabled={isLoading}
-          aria-label="Введите сообщение"
+          aria-label="Введите сообщение для AI-консультанта"
         />
         <button
           onClick={onSend}
           disabled={isLoading || !inputValue.trim()}
-          aria-label="Отправить"
+          aria-label="Отправить сообщение"
         >
           {isLoading ? (
             <span className={styles.loader}></span>
           ) : (
             <svg
-              width="18"
-              height="18"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

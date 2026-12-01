@@ -15,7 +15,6 @@ const api = axios.create({
   },
 });
 
-// Интерцептор для добавления accessKey к запросам
 api.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
     const accessKey = localStorage.getItem("accessKey");
@@ -91,35 +90,40 @@ export const createOrder = async (orderData: {
   return response.data;
 };
 
-interface RawProduct extends IProductBase {
-  categoryId?: number | string;
-  category?: ICategory;
-}
-
+/**
+ * ВАЖНО: эндпоинт /api/products НЕ возвращает category.
+ * Категория есть только в детальном ответе /api/products/{id}.
+ * Поэтому для каждого товара делаем параллельный запрос за деталями.
+ *
+ * Для текущего каталога (21 товар) это ~21 параллельных запроса — приемлемо.
+ * Если товаров станет сотни — потребуется серверная агрегация
+ * или параметр expand/populate на стороне API.
+ */
 export const fetchProductsWithCategories = async (): Promise<
   IProductTotal[]
 > => {
-  const [rawProducts, categories] = await Promise.all([
-    getProducts(),
-    getCategories(),
-  ]);
+  const rawProducts = await getProducts();
 
-  return (rawProducts as RawProduct[]).map((product) => {
-    if (product.category?.title) {
-      return { ...product, category: product.category };
-    }
+  const detailed = await Promise.all(
+    rawProducts.map(async (product): Promise<IProductTotal> => {
+      try {
+        const full = await getProductById(product.id);
+        return {
+          ...product,
+          // category гарантированно есть в детальном ответе
+          category: full.category ?? { id: 0, title: "Без категории" },
+        };
+      } catch {
+        // Один сбойный запрос не должен ронять весь каталог
+        return {
+          ...product,
+          category: { id: 0, title: "Без категории" },
+        };
+      }
+    }),
+  );
 
-    const catId = product.categoryId ?? product.category?.id;
-    const category = categories.find((c) => String(c.id) === String(catId));
-
-    return {
-      ...product,
-      category: {
-        id: category?.id ?? Number(catId) ?? 0,
-        title: category?.title ?? "Без категории",
-      },
-    };
-  });
+  return detailed;
 };
 
 export const getAccessKey = async () => {

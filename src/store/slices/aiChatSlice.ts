@@ -1,10 +1,12 @@
 // src\store\slices\aiChatSlice.ts
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
+export type AIAction = "apply_filters" | "check_order" | "message";
+
 export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
-  action?: "apply_filters" | "check_order" | "message";
+  action?: AIAction;
   payload?: Record<string, unknown>;
 }
 
@@ -21,7 +23,7 @@ const initialState: AIChatState = {
     {
       role: "assistant",
       content:
-        "Здравствуйте! Я AI-консультант ShopOnline. Я могу помочь подобрать товар по параметрам или проверить статус вашего заказа. Чем помочь?",
+        "Здравствуйте! Я AI-консультант 'StoreAlways'. Я могу помочь подобрать товар по параметрам или проверить статус вашего заказа. Чем помочь?",
       action: "message",
     },
   ],
@@ -33,6 +35,12 @@ const aiChatSlice = createSlice({
   reducers: {
     toggleChat: (state) => {
       state.isOpen = !state.isOpen;
+    },
+    openChat: (state) => {
+      state.isOpen = true;
+    },
+    closeChat: (state) => {
+      state.isOpen = false;
     },
     addMessage: (state, action: PayloadAction<ChatMessage>) => {
       state.messages.push(action.payload);
@@ -46,6 +54,13 @@ const aiChatSlice = createSlice({
   },
 });
 
-export const { toggleChat, addMessage, setLoading, clearChat } =
-  aiChatSlice.actions;
+export const {
+  toggleChat,
+  openChat,
+  closeChat,
+  addMessage,
+  setLoading,
+  clearChat,
+} = aiChatSlice.actions;
+
 export default aiChatSlice.reducer;

@@ -1,11 +1,87 @@
   // src\components\ProductsList\products-list.module.scss
+  .container {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    padding-top: 140px;
+    padding-bottom: 60px;
+  }
+
   .products-list {
     display: flex;
     flex-wrap: wrap;
     gap: 30px;
-    padding-top: 140px;
-    padding-bottom: 60px;
-    background-color: #0F172A; 
+    justify-content: center;
+    width: 100%;
+    padding-top: 0; // ← padding-top теперь у .container, а не здесь
+  }
+
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    min-height: 400px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    margin: 0 auto;
+    max-width: 600px;
+    width: 100%;
+  }
+
+  .emptyIcon {
+    font-size: 72px;
+    margin-bottom: 24px;
+    opacity: 0.7;
+  }
+
+  .emptyTitle {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 16px;
+  }
+
+  .emptyText {
+    font-size: 16px;
+    color: #94a3b8;
+    margin-bottom: 32px;
+    max-width: 420px;
+    line-height: 1.6;
+  }
+
+  .emptyHint {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #64748b;
+
+    strong {
+      color: #f59e0b;
+      font-weight: 700;
+    }
+  }
+
+  .resetButton {
+    padding: 14px 28px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+
+    &:hover {
+      background-color: #1d4ed8;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
   }
 
   @media (max-width: 1710px) {
@@ -15,20 +91,40 @@
   }
 
   @media (max-width: 950px) {
+    .container {
+      padding-top: 195px;
+    }
+
     .products-list {
-      padding-top: 215px;
       gap: 16px;
+    }
+
+    .empty {
+      padding: 40px 16px;
+      min-height: 300px;
+    }
+
+    .emptyIcon {
+      font-size: 56px;
+    }
+
+    .emptyTitle {
+      font-size: 22px;
     }
   }
 
   @media (max-width: 600px) {
+    .container {
+      padding-top: 180px;
+    }
+
     .products-list {
       gap: 12px;
     }
   }
 
   @media (max-width: 350px) {
-    .products-list {
-      padding-top: 265px;
+    .container {
+      padding-top: 220px;
     }
   }

@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toggleChat, addMessage, setLoading } from "@/store/slices/aiChatSlice";
-import { setFilters, resetFilters } from "@/store/slices/filterSlice";
+import { setFilters } from "@/store/slices/filterSlice";
 import { applyFilters } from "@/store/slices/productsSlice";
 import { FilterState } from "@/types/filterTypes";
 import { ChatWindow } from "./ChatWindow";
@@ -85,14 +85,38 @@ export const ChatWidget = () => {
         }),
       );
 
-      if (data.action === "apply_filters" && data.payload) {
-        const filterPayload = data.payload as unknown as Partial<FilterState>;
-        if (Object.keys(filterPayload).length === 0) {
-          dispatch(resetFilters());
-        } else {
-          dispatch(setFilters(filterPayload));
-          dispatch(applyFilters(filterPayload as FilterState));
+      if (data.action === "apply_filters") {
+        const raw = (data.payload ?? {}) as Record<string, unknown>;
+
+        // Собираем ПОЛНЫЙ FilterState: каждый запрос бота независим
+        const fullFilters: FilterState = {
+          title: typeof raw.title === "string" ? raw.title : "",
+          price: {
+            min: typeof raw.minPrice === "number" ? raw.minPrice : 0,
+            max: typeof raw.maxPrice === "number" ? raw.maxPrice : Infinity,
+          },
+          colors: Array.isArray(raw.colors) ? (raw.colors as string[]) : [],
+          categories: Array.isArray(raw.categories)
+            ? (raw.categories as string[])
+            : [],
+        };
+
+        // Поддержка вложенного price-объекта от модели
+        if (raw.price && typeof raw.price === "object") {
+          const p = raw.price as Record<string, unknown>;
+          fullFilters.price = {
+            min: typeof p.min === "number" ? p.min : 0,
+            max: typeof p.max === "number" ? p.max : Infinity,
+          };
         }
+
+        dispatch(setFilters(fullFilters));
+        dispatch(applyFilters(fullFilters));
+      }
+
+      if (data.action === "check_order") {
+        // TODO: при переходе на реальную БД — здесь запрос к /api/orders
+        // по userContext.email. Пока работаем с localStorage-данными.
       }
     } catch (error) {
       console.error("Chat error:", error);
@@ -109,11 +133,8 @@ export const ChatWidget = () => {
     }
   };
 
-  const handleClose = () => dispatch(toggleChat());
-
   return (
-    <>
-      {/* Окно чата */}
+    <div className={styles.widgetContainer}>
       {isOpen && (
         <ChatWindow
           messages={messages}
@@ -123,20 +144,29 @@ export const ChatWidget = () => {
           setInputValue={setInputValue}
           onSend={handleSend}
           inputRef={inputRef}
-          onClose={handleClose}
         />
       )}
 
-      {/* Плавающая кнопка — ТОЛЬКО когда чат закрыт */}
-      {!isOpen && (
-        <button
-          className={styles.toggleButton}
-          onClick={() => dispatch(toggleChat())}
-          aria-label="Открыть чат с AI-консультантом"
-        >
+      <button
+        className={styles.toggleButton}
+        onClick={() => dispatch(toggleChat())}
+        aria-label={isOpen ? "Закрыть чат" : "Открыть чат с AI-консультантом"}
+      >
+        {isOpen ? (
           <svg
-            width="26"
-            height="26"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        ) : (
+          <svg
+            width="24"
+            height="24"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -144,9 +174,9 @@ export const ChatWidget = () => {
           >
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
           </svg>
-          <span className={styles.badge}>AI</span>
-        </button>
-      )}
-    </>
+        )}
+        {!isOpen && <span className={styles.badge}>AI</span>}
+      </button>
+    </div>
   );
 };
