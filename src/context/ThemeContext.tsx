@@ -1,92 +1,106 @@
 // src\context\ThemeContext.tsx
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useCallback,
+} from "react";
 
-type Theme = "dark" | "light" | "auto";
+export type Theme = "dark" | "light" | "auto";
 
 interface ThemeContextType {
   theme: Theme;
   setTheme: (theme: Theme) => void;
+  resolvedTheme: "dark" | "light";
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+const STORAGE_KEY = "userPreferences";
 
-  // Читаем тему при монтировании (избегаем гидратации)
-  useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem("userPreferences");
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (
-          parsed.theme === "dark" ||
-          parsed.theme === "light" ||
-          parsed.theme === "auto"
-        ) {
-          setTheme(parsed.theme);
-        }
-      } catch (e) {
-        console.error("Failed to parse theme preferences", e);
-      }
-    }
-  }, []);
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = useState<Theme>("dark");
+  const [mounted, setMounted] = useState(false);
+  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">("dark");
 
   // Применяем тему к DOM
-  useEffect(() => {
-    if (!mounted) return;
-
+  const applyTheme = useCallback((t: Theme) => {
+    if (typeof document === "undefined") return;
     const body = document.body;
     body.classList.remove("light-theme", "dark-theme");
 
-    if (theme === "auto") {
-      const systemPrefersDark = window.matchMedia(
+    let resolved: "dark" | "light" = "dark";
+
+    if (t === "auto") {
+      const prefersDark = window.matchMedia(
         "(prefers-color-scheme: dark)",
       ).matches;
-      if (!systemPrefersDark) {
-        body.classList.add("light-theme");
-      }
-      // Если systemPrefersDark === true, классы не добавляем, работает :root (тёмная)
-    } else if (theme === "light") {
-      body.classList.add("light-theme");
+      resolved = prefersDark ? "dark" : "light";
     } else {
-      body.classList.add("dark-theme"); // Опционально, для явного указания
+      resolved = t;
     }
 
-    // Синхронизируем с localStorage, чтобы UserPreferences видел актуальное состояние
-    const saved = localStorage.getItem("userPreferences");
-    const prefs = saved ? JSON.parse(saved) : {};
-    localStorage.setItem(
-      "userPreferences",
-      JSON.stringify({ ...prefs, theme }),
-    );
-  }, [theme, mounted]);
+    body.classList.add(`${resolved}-theme`);
+    setResolvedTheme(resolved);
+  }, []);
+
+  // Инициализация из localStorage
+  useEffect(() => {
+    setMounted(true);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (["dark", "light", "auto"].includes(parsed.theme)) {
+          setThemeState(parsed.theme);
+          applyTheme(parsed.theme);
+          return;
+        }
+      }
+    } catch (e) {
+      console.error("Failed to parse theme preferences", e);
+    }
+    applyTheme("dark");
+  }, [applyTheme]);
 
   // Слушатель системных изменений для режима "auto"
   useEffect(() => {
     if (theme !== "auto") return;
 
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = () => {
-      const body = document.body;
-      body.classList.remove("light-theme");
-      if (!mediaQuery.matches) {
-        body.classList.add("light-theme");
-      }
-    };
+    const handleChange = () => applyTheme("auto");
 
     mediaQuery.addEventListener("change", handleChange);
     return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [theme]);
+  }, [theme, applyTheme]);
 
-  if (!mounted) return null; // Предотвращаем гидратационные ошибки Next.js
+  const setTheme = useCallback(
+    (newTheme: Theme) => {
+      setThemeState(newTheme);
+      applyTheme(newTheme);
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const prefs = saved ? JSON.parse(saved) : {};
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ ...prefs, theme: newTheme }),
+        );
+      } catch (e) {
+        console.error("Failed to save theme", e);
+      }
+    },
+    [applyTheme],
+  );
+
+  if (!mounted) {
+    return <>{children}</>;
+  }
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>
       {children}
     </ThemeContext.Provider>
   );

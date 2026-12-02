@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import { clearCart } from "@/store/slices/cartSlice";
 import { addOrder, type OrderItem } from "@/store/slices/ordersSlice";
+import { showToast } from "@/hooks/useToast";
 import styles from "./order.module.scss";
 import type { IProductTotal } from "@/types/productsTypes";
 import type { FormData } from "@/types/index";
@@ -133,7 +134,7 @@ export const Order = () => {
     } catch (error) {
       console.error("Error submitting order:", error);
       orderCompletedRef.current = false;
-      alert(
+      showToast.error(
         "Произошла ошибка при оформлении заказа. Пожалуйста, попробуйте еще раз.",
       );
     } finally {

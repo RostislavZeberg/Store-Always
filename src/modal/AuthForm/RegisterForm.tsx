@@ -12,6 +12,7 @@ import { useAppDispatch } from "@/store/hooks";
 import { toggleAuthForm } from "@/store/slices/authFormSlice";
 import { toggleBackground } from "@/store/slices/backgroundSlice";
 import { toggleEnterLogIn } from "@/store/slices/logInSlice";
+import { showToast } from "@/hooks/useToast";
 import styles from "./autorisation.module.scss";
 import type { FC } from "react";
 
@@ -71,7 +72,7 @@ export const RegisterForm: FC<RegisterFormProps> = ({ setAuthType }) => {
 
     if (validateForm()) {
       setUserData(formData);
-      alert("Регистрация прошла успешно!");
+      showToast.success("Регистрация прошла успешно!", "Добро пожаловать!");
       dispatch(toggleAuthForm());
       dispatch(toggleBackground());
       dispatch(toggleEnterLogIn());

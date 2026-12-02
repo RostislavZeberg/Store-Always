@@ -1,5 +1,6 @@
 // src\components\ProductsList\ProductsList.tsx
 "use client";
+
 import { useLoadShopData } from "@/hooks/useLoadShopData";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import { Loader } from "../Loader/Loader";
@@ -39,6 +40,10 @@ export const ProductsList = () => {
     filters.price.min > 0 ||
     filters.price.max < Infinity;
 
+  const isFiltered =
+    products.length < allProducts.length && allProducts.length > 0;
+  const isEmpty = products.length === 0;
+
   const handleResetFilters = () => {
     const emptyFilters = {
       title: "",
@@ -48,14 +53,12 @@ export const ProductsList = () => {
     };
     dispatch(resetFilters());
     dispatch(applyFilters(emptyFilters));
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   if (isLoading) return <Loader />;
   if (error) return <ErrorMessage message={error} />;
-
-  // 🔑 КРИТИЧНО: показываем empty-блок ВСЕГДА, когда filteredItems пуст,
-  // даже если items тоже пуст (защита от "белого экрана")
-  const isEmpty = products.length === 0;
 
   return (
     <div className={styles.container}>
@@ -95,16 +98,29 @@ export const ProductsList = () => {
           </p>
 
           {hasActiveFilters && allProducts.length > 0 && (
-            <button onClick={handleResetFilters} className={styles.resetButton}>
-              ← Сбросить фильтры и показать все товары
-            </button>
+            <>
+              <button
+                onClick={handleResetFilters}
+                className={styles.resetButton}
+              >
+                ← Сбросить фильтры и показать все товары
+              </button>
+              <p className={styles.emptyHint}>
+                Всего в каталоге: <strong>{allProducts.length}</strong> товаров
+              </p>
+            </>
           )}
+        </div>
+      )}
 
-          {hasActiveFilters && allProducts.length > 0 && (
-            <p className={styles.emptyHint}>
-              Всего в каталоге: <strong>{allProducts.length}</strong> товаров
-            </p>
-          )}
+      {isFiltered && !isEmpty && (
+        <div className={styles.backButtonContainer}>
+          <button
+            onClick={handleResetFilters}
+            className={`${styles.backButton} btn btn-reset`}
+          >
+            ← Назад к каталогу
+          </button>
         </div>
       )}
     </div>

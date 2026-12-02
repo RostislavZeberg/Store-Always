@@ -15,6 +15,7 @@
   flex-wrap: wrap;
   gap: $spacing-14;
   justify-content: center;
+  margin-bottom: 20px;
   padding-bottom: $spacing-11;
 }
 
@@ -23,6 +24,7 @@
   align-items: center;
   text-decoration: none;
   margin: 0 auto;
+  margin-bottom: 20px;
   width: fit-content;
   font-size: $font-size-3xl;
   color: $color-white;

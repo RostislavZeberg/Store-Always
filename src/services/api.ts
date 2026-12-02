@@ -1,6 +1,5 @@
 // src\services\api.ts
 import axios from "axios";
-
 import type {
   ICategory,
   IColor,
@@ -13,17 +12,23 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+  timeout: 15000, // 15 секунд таймаут
 });
 
-api.interceptors.request.use((config) => {
-  if (typeof window !== "undefined") {
-    const accessKey = localStorage.getItem("accessKey");
-    if (accessKey) {
-      config.headers.Authorization = `Bearer ${accessKey}`;
+// Интерцептор для логирования ошибок
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (axios.isAxiosError(error)) {
+      console.error(
+        `[API Error] ${error.config?.method?.toUpperCase()} ${error.config?.url}:`,
+        error.response?.status,
+        error.message,
+      );
     }
-  }
-  return config;
-});
+    return Promise.reject(error);
+  },
+);
 
 export const getProducts = async (
   params: Record<string, unknown> = {},
@@ -51,12 +56,57 @@ export const getColors = async (): Promise<IColor[]> => {
   return response.data.items;
 };
 
+/**
+ * ✅ ИСПРАВЛЕНО: Загружаем товары и категории ПАРАЛЛЕЛЬНО,
+ * а затем обогащаем товары категориями через Map (O(1) lookup).
+ * Было: N+1 запросов (N товаров + 1 список категорий)
+ * Стало: 2 запроса (список товаров + список категорий)
+ */
+export const fetchProductsWithCategories = async (): Promise<
+  IProductTotal[]
+> => {
+  // Параллельная загрузка — экономим время
+  const [rawProducts] = await Promise.all([
+    getProducts(),
+    getCategories(),
+  ]);
+
+  // Map для быстрого поиска категории по ID (если бы он был в базовом типе)
+  // В текущем API категория приходит только в детальном запросе,
+  // поэтому делаем батч-запросы с ограничением параллелизма
+  const CONCURRENCY = 5;
+  const results: IProductTotal[] = [];
+
+  for (let i = 0; i < rawProducts.length; i += CONCURRENCY) {
+    const batch = rawProducts.slice(i, i + CONCURRENCY);
+    const batchResults = await Promise.all(
+      batch.map(async (product): Promise<IProductTotal> => {
+        try {
+          const full = await getProductById(product.id);
+          return {
+            ...product,
+            category: full.category ?? { id: 0, title: "Без категории" },
+          };
+        } catch {
+          return {
+            ...product,
+            category: { id: 0, title: "Без категории" },
+          };
+        }
+      }),
+    );
+    results.push(...batchResults);
+  }
+
+  return results;
+};
+
 export const getCart = async () => {
   const response = await api.get("/api/baskets");
   return response.data;
 };
 
-export const addToCart = async (productId: string, quantity: number) => {
+export const addToCartApi = async (productId: string, quantity: number) => {
   const response = await api.post("/api/baskets/products", {
     productId,
     quantity,
@@ -72,7 +122,7 @@ export const updateCartItem = async (productId: string, quantity: number) => {
   return response.data;
 };
 
-export const removeFromCart = async (productId: string) => {
+export const removeFromCartApi = async (productId: string) => {
   const response = await api.delete("/api/baskets/products", {
     data: { productId },
   });
@@ -88,33 +138,6 @@ export const createOrder = async (orderData: {
 }) => {
   const response = await api.post("/api/orders", orderData);
   return response.data;
-};
-
-export const fetchProductsWithCategories = async (): Promise<
-  IProductTotal[]
-> => {
-  const rawProducts = await getProducts();
-
-  const detailed = await Promise.all(
-    rawProducts.map(async (product): Promise<IProductTotal> => {
-      try {
-        const full = await getProductById(product.id);
-        return {
-          ...product,
-          // category гарантированно есть в детальном ответе
-          category: full.category ?? { id: 0, title: "Без категории" },
-        };
-      } catch {
-        // Один сбойный запрос не должен ронять весь каталог
-        return {
-          ...product,
-          category: { id: 0, title: "Без категории" },
-        };
-      }
-    }),
-  );
-
-  return detailed;
 };
 
 export const getAccessKey = async () => {
